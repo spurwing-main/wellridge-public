@@ -1,0 +1,22 @@
+/* Marquee: only what the Style panel cannot set. The row, track and item
+   layout lives on their classes in Webflow. */
+
+/* Optional edge fade. Add data-marquee-fade to the row; set --marquee-fade on
+   its class to change the width. Webflow drops calc() with a variable on a
+   class, so it lives here. */
+[data-marquee-fade] {
+	mask-image: linear-gradient(
+		90deg,
+		transparent,
+		#000 var(--marquee-fade, 3rem),
+		#000 calc(100% - var(--marquee-fade, 3rem)),
+		transparent
+	);
+}
+
+/* Reduced motion: the row stays still and scrolls by hand. */
+@media (prefers-reduced-motion: reduce) {
+	[data-marquee] {
+		overflow-x: auto;
+	}
+}

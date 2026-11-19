@@ -1,0 +1,20 @@
+import { bootModules } from "./boot.js";
+import { modules } from "./modules/index.js";
+
+const namespace = document.documentElement.dataset.projectNamespace;
+const project = window[namespace];
+project.modules = Object.fromEntries(modules.map((module) => [module.name, module.init]));
+
+async function start() {
+  await bootModules(modules);
+  project.boot.ready();
+  console.log(`[${namespace}] JS ready`, {
+    modules: Object.keys(project.modules),
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", start, { once: true });
+} else {
+  start();
+}
