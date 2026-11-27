@@ -66,7 +66,7 @@ function setOpen(record, open, animate = true) {
 
 function closePeers(record, animate) {
   const group = getGroup(record.item);
-  if (!group || group.getAttribute("data-accordion-close-others") === "false") return;
+  if (!group || group.getAttribute("data-accordion-close-others")?.trim().toLowerCase() === "false") return;
   for (const item of group.querySelectorAll(itemSelector)) {
     const peer = installed.get(item);
     if (peer && peer !== record && peer.open && getGroup(item) === group) {

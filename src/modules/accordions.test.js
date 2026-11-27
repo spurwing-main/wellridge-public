@@ -89,7 +89,7 @@ it("closes only peers in a single-open group and supports nested and multi-open 
   motion.matches = true;
   mount(`<div data-accordion="component">
     ${row("one", { open: true, body: row("nested") })}${row("two")}
-  </div><div data-accordion="component" data-accordion-close-others="false">
+  </div><div data-accordion="component" data-accordion-close-others="False">
     ${row("three", { open: true })}${row("four")}
   </div>`);
   getRow("nested").summary.click();
