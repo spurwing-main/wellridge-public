@@ -26,3 +26,5 @@ and add focused tests for complex or high-risk behaviour.
 See [startup and visibility](loader.md#readiness-and-visibility) for the
 loader/bundle contract. Follow the selected module’s own setup and restart
 instructions; a settled startup attempt does not prove success.
+
+See [native accordions](accordions.md) for the Webflow markup and setup styles.
