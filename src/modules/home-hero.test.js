@@ -96,20 +96,11 @@ describe("Home Hero audiences", () => {
   it.each([
     ["ja-JP", "", global], ["ja", `?audience=${grow}`, grow],
     ["en", `?audience=${global}`, global], ["ja", "?audience=invalid", global],
-    ["ja", "?audience=grow-in-japan", grow], ["en", "?audience=go-global-from-japan", global],
+    ["ja", "?audience=grow-in-japan", global], ["en", "?audience=go-global-from-japan", grow],
   ])("selects the expected audience for %s %s", (lang, query, expected) => {
     setup(lang, query);
     initHomeHero();
     expect(tab(expected).getAttribute("aria-selected")).toBe("true");
     expect(panel(expected).hidden).toBe(false);
-  });
-
-  it("handles the saved long audience keys during the draft cutover", () => {
-    setup("en", "?audience=out");
-    tab(grow).dataset.heroTab = "grow-in-japan";
-    tab(global).dataset.heroTab = "go-global-from-japan";
-    initHomeHero();
-    expect(document.querySelector('[aria-selected="true"]').id).toBe("home-hero-tab-out");
-    expect(document.querySelector("[data-home-hero-locale]").getAttribute("href")).toBe("/ja/?audience=out");
   });
 });

@@ -1,12 +1,4 @@
 const audienceParam = "audience";
-const legacyAudienceKeys = new Map([
-  ["grow-in-japan", "in"],
-  ["go-global-from-japan", "out"],
-]);
-
-function audienceKey(value) {
-  return legacyAudienceKeys.get(value) ?? value;
-}
 
 function loadAudiencePhoto(panel) {
   const picture = panel.querySelector("[data-hero-picture][data-hero-src]");
@@ -29,11 +21,11 @@ function loadAudiencePhoto(panel) {
 }
 
 function chooseOnEntry(tabs, document, address) {
-  const carried = audienceKey(address.searchParams.get(audienceParam));
+  const carried = address.searchParams.get(audienceParam);
   const language = document.documentElement.lang.toLowerCase().split("-")[0];
   const preferred = language === "ja" ? "out" : "in";
-  return tabs.find(tab => audienceKey(tab.dataset.heroTab) === carried)
-    ?? tabs.find(tab => audienceKey(tab.dataset.heroTab) === preferred)
+  return tabs.find(tab => tab.dataset.heroTab === carried)
+    ?? tabs.find(tab => tab.dataset.heroTab === preferred)
     ?? tabs[0];
 }
 
@@ -105,7 +97,7 @@ function initHero(hero) {
     heading.textContent = activePanel.dataset.heroTitle;
     loadAudiencePhoto(activePanel);
     fitResultCards(activePanel, view);
-    updateLocaleLinks(document, address, audienceKey(tab.dataset.heroTab));
+    updateLocaleLinks(document, address, tab.dataset.heroTab);
 
     for (const animation of animations) animation.cancel();
     animations = [];
