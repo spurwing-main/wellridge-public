@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { initHomeHero } from "./home-hero.js";
 
-const grow = "grow-in-japan";
-const global = "go-global-from-japan";
+const grow = "in";
+const global = "out";
 
 function setup(lang = "en", query = "") {
   document.documentElement.lang = lang;
@@ -11,15 +11,15 @@ function setup(lang = "en", query = "") {
   document.body.innerHTML = `
     <section data-home-hero>
       <div role="tablist">
-        <button id="grow-tab" role="tab" aria-controls="grow-panel" data-hero-tab="${grow}">Grow in Japan</button>
-        <button id="global-tab" role="tab" aria-controls="global-panel" data-hero-tab="${global}">Go global from Japan</button>
+        <button id="home-hero-tab-in" role="tab" aria-controls="home-hero-panel-in" data-hero-tab="${grow}">Grow in Japan</button>
+        <button id="home-hero-tab-out" role="tab" aria-controls="home-hero-panel-out" data-hero-tab="${global}">Go global from Japan</button>
       </div>
       <h1 data-hero-heading>Launch your brand in Japan with confidence</h1>
-      <div id="grow-panel" role="tabpanel" aria-labelledby="grow-tab" data-hero-panel="${grow}"
+      <div id="home-hero-panel-in" role="tabpanel" aria-labelledby="home-hero-tab-in" data-hero-panel="${grow}"
         data-hero-title="Launch your brand in Japan with confidence">
         <picture data-hero-picture><img src="/grow.png" alt="Grow in Japan"></picture>
       </div>
-      <div id="global-panel" role="tabpanel" aria-labelledby="global-tab" class="hero-home_hidden"
+      <div id="home-hero-panel-out" role="tabpanel" aria-labelledby="home-hero-tab-out" class="hero-home_hidden"
         data-hero-panel="${global}" data-hero-title="Grow your brand outside of Japan" hidden>
         <picture data-hero-picture data-hero-src="/global.png" data-hero-mobile-src="/global-mobile.png"
           data-hero-alt="Go global from Japan"></picture>
@@ -73,7 +73,10 @@ describe("Home Hero audiences", () => {
     expect(panel(global).hidden).toBe(false);
     expect(panel(grow).hasAttribute("data-hero-inactive")).toBe(true);
     expect(panel(global).hasAttribute("data-hero-inactive")).toBe(false);
-    expect(panel(global).querySelector("img").getAttribute("src")).toBe("/global.png");
+    const photo = panel(global).querySelector("img");
+    expect(photo.getAttribute("src")).toBe("/global.png");
+    expect(photo.hasAttribute("width")).toBe(false);
+    expect(photo.hasAttribute("height")).toBe(false);
     expect(panel(global).querySelector("source").getAttribute("srcset")).toBe("/global-mobile.png");
     expect(document.querySelector("[data-home-hero-locale]").getAttribute("href")).toBe(`/ja/?audience=${global}`);
   });
@@ -93,10 +96,20 @@ describe("Home Hero audiences", () => {
   it.each([
     ["ja-JP", "", global], ["ja", `?audience=${grow}`, grow],
     ["en", `?audience=${global}`, global], ["ja", "?audience=invalid", global],
+    ["ja", "?audience=grow-in-japan", grow], ["en", "?audience=go-global-from-japan", global],
   ])("selects the expected audience for %s %s", (lang, query, expected) => {
     setup(lang, query);
     initHomeHero();
     expect(tab(expected).getAttribute("aria-selected")).toBe("true");
     expect(panel(expected).hidden).toBe(false);
+  });
+
+  it("handles the saved long audience keys during the draft cutover", () => {
+    setup("en", "?audience=out");
+    tab(grow).dataset.heroTab = "grow-in-japan";
+    tab(global).dataset.heroTab = "go-global-from-japan";
+    initHomeHero();
+    expect(document.querySelector('[aria-selected="true"]').id).toBe("home-hero-tab-out");
+    expect(document.querySelector("[data-home-hero-locale]").getAttribute("href")).toBe("/ja/?audience=out");
   });
 });

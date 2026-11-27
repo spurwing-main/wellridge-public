@@ -1,5 +1,12 @@
-const japaneseAudience = "go-global-from-japan";
 const audienceParam = "audience";
+const legacyAudienceKeys = new Map([
+  ["grow-in-japan", "in"],
+  ["go-global-from-japan", "out"],
+]);
+
+function audienceKey(value) {
+  return legacyAudienceKeys.get(value) ?? value;
+}
 
 function loadAudiencePhoto(panel) {
   const picture = panel.querySelector("[data-hero-picture][data-hero-src]");
@@ -16,19 +23,17 @@ function loadAudiencePhoto(panel) {
   const photo = picture.ownerDocument.createElement("img");
   photo.className = "hero-home_photo";
   photo.alt = heroAlt || "";
-  photo.width = 893;
-  photo.height = 1350;
   photo.decoding = "async";
   picture.append(photo);
   photo.src = heroSrc;
 }
 
 function chooseOnEntry(tabs, document, address) {
-  const carried = address.searchParams.get(audienceParam);
+  const carried = audienceKey(address.searchParams.get(audienceParam));
   const language = document.documentElement.lang.toLowerCase().split("-")[0];
-  const preferred = language === "ja" ? japaneseAudience : "grow-in-japan";
-  return tabs.find(tab => tab.dataset.heroTab === carried)
-    ?? tabs.find(tab => tab.dataset.heroTab === preferred)
+  const preferred = language === "ja" ? "out" : "in";
+  return tabs.find(tab => audienceKey(tab.dataset.heroTab) === carried)
+    ?? tabs.find(tab => audienceKey(tab.dataset.heroTab) === preferred)
     ?? tabs[0];
 }
 
@@ -100,7 +105,7 @@ function initHero(hero) {
     heading.textContent = activePanel.dataset.heroTitle;
     loadAudiencePhoto(activePanel);
     fitResultCards(activePanel, view);
-    updateLocaleLinks(document, address, tab.dataset.heroTab);
+    updateLocaleLinks(document, address, audienceKey(tab.dataset.heroTab));
 
     for (const animation of animations) animation.cancel();
     animations = [];
