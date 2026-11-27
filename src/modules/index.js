@@ -1,2 +1,3 @@
-// Import each module here. Keep the start order explicit.
-export const modules = [];
+import { initHomeHero } from "./home-hero.js";
+
+export const modules = [{ name: "homeHero", init: initHomeHero }];
