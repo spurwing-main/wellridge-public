@@ -1,0 +1,25 @@
+.closing-cta {
+  background-color: var(--palette--navy--100, #071c59);
+  color: var(--palette--cream--100, #ece6da);
+}
+
+.closing-cta [data-closing-cta-proof]:not(:has(.w-dyn-item .hero-home_logo)) {
+  display: none;
+}
+
+.closing-cta .hero-home_trust-title {
+  color: inherit;
+}
+
+.closing-cta img.hero-home_logo:not(
+  [data-hero-logo-color="keep original" i],
+  [data-hero-logo-color="keep-original" i],
+  [data-hero-logo-color="b733462347d9c67bd8295d069b1820ab"]
+) {
+  filter: url(#wellridge-logo-cream);
+}
+
+.closing-cta .button:focus-visible {
+  outline: 2px solid var(--palette--cream--100, #ece6da);
+  outline-offset: 2px;
+}

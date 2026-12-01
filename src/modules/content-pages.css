@@ -1,0 +1,120 @@
+.content-intro,
+.content-section {
+  padding-block: clamp(3rem, 4.63vw, 4.5rem);
+  color: var(--_palette---navy--100, #071c59);
+  background-color: var(--_palette---white--100, #fff);
+}
+
+.content-intro { background-color: var(--_palette---cream--100, #ece6da); }
+#careers-intro { background-color: var(--_palette---white--100, #fff); }
+
+.content-intro > .container,
+.content-section > .container,
+.content-copy {
+  display: grid;
+  gap: 1.5rem;
+  min-inline-size: 0;
+}
+
+.content-intro :is(h1, p) { max-inline-size: 66rem; }
+.content-copy > :is(p, blockquote) { max-inline-size: 66ch; }
+#careers-intro > .container { justify-items: center; text-align: center; }
+#careers-intro .page-cta_stack { justify-content: center; }
+#careers-hero-photo { aspect-ratio: 3 / 2; inline-size: min(100%, 66rem); }
+
+#contact-hero {
+  display: grid;
+  align-items: end;
+  min-block-size: clamp(28rem, 41vw, 38.5rem);
+  padding-block: clamp(3rem, 4.63vw, 4.5rem);
+}
+
+#contact-hero .diagnostic-hero_content { margin-inline: auto; text-align: center; }
+#contact-hero .page-cta_stack { justify-content: center; }
+#contact-hero .diagnostic-hero_media::after {
+  background: linear-gradient(0deg, var(--_palette---navy--100, #071c59), color-mix(in srgb, var(--_palette---navy--100, #071c59) 40%, transparent));
+}
+#contact-hero .diagnostic-hero_content > p > a { color: inherit; text-decoration: underline; }
+
+#case-story-cover > img,
+#resource-story-image > img { max-block-size: min(54rem, 68vw); }
+
+:is(#case-story-body, #resource-story-body) > * {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+}
+
+:is(#case-story-body, #resource-story-body) :is(img, figure) { max-inline-size: 100%; }
+
+#resource-story-header nav ol { display: flex; flex-wrap: wrap; gap: 0.75rem; padding-inline-start: 0; list-style: none; }
+#resource-story-header nav li + li::before { content: "/"; margin-inline-end: 0.75rem; }
+#resource-story-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+#resource-list .latest-resources_layout { display: block; }
+#resource-list .latest-resources_list .w-dyn-items { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+#site-confirmation > .container { justify-items: center; text-align: center; }
+#site-confirmation h1 { max-inline-size: 22ch; }
+
+.content-split,
+.content-columns,
+.about-film {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.content-split { align-items: center; gap: clamp(1.5rem, 6vw, 5rem); }
+
+.content-photo {
+  overflow: hidden;
+  min-inline-size: 0;
+  border-radius: 0.75rem;
+}
+
+.content-photo > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.content-split .content-photo { aspect-ratio: 4 / 3; }
+
+.about-film { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.about-film .content-photo { aspect-ratio: 3 / 4; }
+#about-founder .content-photo { aspect-ratio: 7 / 8; }
+
+.content-section[data-page-theme="navy"] {
+  color: var(--_palette---cream--100, #ece6da);
+  background-color: var(--_palette---navy--100, #071c59);
+}
+
+.content-section[data-page-theme="navy"] :is(h1, h2, h3) { color: inherit; }
+.content-section[data-page-theme="cream"] { background-color: var(--_palette---cream--100, #ece6da); }
+
+.content-ledger { display: grid; gap: 0; margin: 0; }
+.content-ledger > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr);
+  gap: 0.75rem;
+  padding-block: 0.875rem;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.content-ledger dt { font-weight: 500; }
+.content-ledger dd { margin: 0; }
+
+.content-callout {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .content-split, .content-columns { grid-template-columns: minmax(0, 1fr); }
+  .about-film { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .about-film .content-photo:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 479px) {
+  .content-ledger > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+}

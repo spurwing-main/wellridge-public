@@ -1,0 +1,12 @@
+  /* Fluid root: 16px at the 1512 and 393 design widths. Edit the multipliers only. */
+  :root { --w-from: 1920; --w-to: 1921; --m-from: 1.125; --m-to: 1.125; }
+  html {
+    --slope: calc((var(--m-to) - var(--m-from)) * 16 / (var(--w-to) - var(--w-from)));
+    font-size: calc(var(--m-from) * 1rem + (100vw - var(--w-from) * 1px) * var(--slope));
+  }
+  @media (max-width: 1919px) { :root { --w-from: 1512; --w-to: 1920; --m-from: 1;    --m-to: 1.125; } }
+  @media (max-width: 1511px) { :root { --w-from: 992;  --w-to: 1512; --m-from: 0.94; --m-to: 1; } }
+  @media (max-width: 991px)  { :root { --m-from: 0.94; --m-to: 0.94; } }
+  @media (max-width: 767px)  { :root { --w-from: 393;  --w-to: 767;  --m-from: 1;    --m-to: 1.03; } }
+  @media (max-width: 392px)  { :root { --w-from: 320;  --w-to: 393;  --m-from: 0.95; --m-to: 1; } }
+  @media (max-width: 319px)  { :root { --m-from: 0.95; --m-to: 0.95; } }

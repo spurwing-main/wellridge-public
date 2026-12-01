@@ -1,0 +1,43 @@
+.case-study-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(7 28 89 / 79%) 0%, rgb(7 28 89 / 68%) 53%, transparent 83%);
+  content: "";
+  pointer-events: none;
+}
+.case-study-card .case-study-card_link {
+  position: static;
+  inset: auto;
+  padding: 0;
+  margin-top: 1.25rem;
+}
+.case-study-card_link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.case-study-card_link:focus-visible {
+  outline: none;
+}
+.case-study-card_link:focus-visible::after {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+  border-radius: 0.75rem;
+}
+.case-study-card_link:is(:hover, :focus-visible) .case-study-card_action > :first-child {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.case-study-card_link:is(:hover, :focus-visible) .case-study-card_action [aria-hidden="true"] {
+  color: #d4a86f;
+}
+.case-study-card_result { overflow-wrap: anywhere; }
+.case-study-card :is(.case-study-card_result, .case-study-card_summary, .case-study-card_status):empty,
+.case-study-card_action > :first-child:empty + [aria-hidden="true"],
+.case-study-card:has(.case-study-card_link) .case-study-card_status {
+  display: none;
+}
+.case-study-card_link:not(:has(.case-study-card_action > :first-child:not(:empty))) {
+  margin-top: 0;
+}

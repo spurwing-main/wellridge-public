@@ -1,0 +1,184 @@
+/* Wellridge Home Hero global CSS */
+.hero-home [data-hero-tab] { color: var(--_theme---section--text, #071c59); }
+.hero-home [data-hero-tab][aria-selected="true"] {
+  background-color: var(--_color---navy--100, #071c59);
+  color: var(--_color---cream--100, #ece6da);
+}
+.hero-home [data-hero-tab] > span,
+.hero-home .result-card :is(.result-card_metric, .result-card_note) { color: inherit; }
+.hero-home [data-hero-tab]:focus-visible {
+  outline: 2px solid var(--_theme---focus, #071c59);
+  outline-offset: 2px;
+}
+.hero-home [data-hero-panel][data-hero-inactive],
+.hero-home [data-hero-panel][hidden] { display: none; }
+.hero-home .hero-home_result-flow { position: static; width: auto; }
+.hero-home .hero-home_results-flow { display: grid; gap: .75rem; margin-top: .75rem; }
+
+/* Show both audience compositions on the editing canvas. */
+html.wf-design-mode:not(.wf-annotations) .hero-home .hero-home_heading { display: none; }
+html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel] {
+  --hero-editor-heading-margin: 2rem;
+  display: flow-root;
+  position: relative;
+}
+html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel] + [data-hero-panel] {
+  margin-top: clamp(3rem, 6vw, 6rem);
+}
+html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel]::before {
+  display: block;
+  width: 100%;
+  max-width: 42rem;
+  margin: var(--hero-editor-heading-margin) 0 1rem;
+  color: inherit;
+  font-family: var(--_type---ff--title, Arial), sans-serif;
+  font-size: var(--_type---title--2xl);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.01em;
+  content: attr(data-hero-title);
+}
+
+@media screen and (min-width: 992px) {
+  html.wf-design-mode:not(.wf-annotations) .hero-home .hero-home_tabs {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+  }
+  html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel] {
+    --hero-editor-heading-margin: 10.25rem;
+    min-height: 45.5rem;
+  }
+  html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel]::before {
+    width: 49%;
+    margin-bottom: 1.5rem;
+  }
+}
+.hero-home .hero-home_logo:is([data-hero-logo-color="Black"], [data-hero-logo-color="White"]) {
+  filter: url(#wellridge-logo-navy);
+}
+.hero-home .hero-home_badges { max-width: 100%; }
+.hero-home .hero-home_badges:not(:has(.hero-home_badge)),
+.hero-home .hero-home_trust-content:not(:has(.w-dyn-item)),
+.hero-home .hero-home_trust:not(:has(.hero-home_badge, .w-dyn-item)) {
+  display: none;
+}
+
+/* Identify each editing layout immediately above its generated headline. */
+html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel]::after {
+  position: absolute;
+  inset-block-start: calc(var(--hero-editor-heading-margin) - 1.375rem);
+  inset-inline-start: 0;
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1.3;
+  opacity: .72;
+  pointer-events: none;
+}
+
+html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel="in"]::after {
+  content: "Editing layout · Grow in Japan";
+}
+
+html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel="out"]::after {
+  content: "Editing layout · Go global from Japan";
+}
+
+html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel] + [data-hero-panel] {
+  border-block-start: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+/* Keep the two-column composition between the mobile and full desktop layouts. */
+@media (768px <= width < 1200px) {
+  .hero-home .hero-home_layout {
+    --hero-columns: minmax(0, 1fr) minmax(0, 1fr);
+    --hero-column-gap: clamp(1.5rem, 4vw, 3rem);
+    --hero-rows: repeat(4, max-content) minmax(min-content, 1fr);
+    display: grid;
+    grid-template-columns: var(--hero-columns);
+    grid-template-rows: var(--hero-rows);
+    column-gap: var(--hero-column-gap);
+    min-height: 0;
+  }
+
+  .hero-home .hero-home_tabs {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-home .hero-home_heading {
+    grid-area: 2 / 1;
+    width: auto;
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .hero-home [data-hero-panel]:not([hidden], [data-hero-inactive]) {
+    display: grid;
+    grid-area: 1 / 1 / -1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+  }
+
+  .hero-home .hero-home_intro {
+    grid-area: 3 / 1;
+    width: 100%;
+  }
+
+  .hero-home .hero-home_actions { grid-area: 4 / 1; }
+
+  .hero-home .hero-home_media {
+    grid-area: 1 / 2 / -1;
+    align-self: start;
+    position: static;
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero-home .hero-home_results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin-top: .75rem;
+  }
+
+  .hero-home .hero-home_results > .hero-home_result-placement {
+    position: static;
+    width: auto;
+    min-width: 0;
+  }
+
+  .hero-home .hero-home_trust {
+    grid-area: 5 / 1;
+    align-self: start;
+    width: 100%;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  html.wf-design-mode:not(.wf-annotations) .hero-home .hero-home_layout {
+    grid-template-rows: auto;
+  }
+
+  html.wf-design-mode:not(.wf-annotations) .hero-home .hero-home_tabs {
+    grid-area: auto / 1 / auto / -1;
+    position: relative;
+    inset: auto;
+    margin-bottom: 1rem;
+  }
+
+  html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel] {
+    --hero-editor-heading-margin: 2rem;
+    display: grid;
+    grid-area: auto / 1 / auto / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: var(--hero-rows);
+    min-height: 0;
+  }
+
+  html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel]::before {
+    grid-area: 2 / 1;
+    width: auto;
+  }
+}

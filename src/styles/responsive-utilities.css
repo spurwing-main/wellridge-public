@@ -1,0 +1,64 @@
+  /* Responsive visibility only hides elements.
+     Visible elements keep the display type set by their normal styling. */
+  .u-hidden-dsk {
+    display: none !important;
+  }
+
+  @media (width <= 991px) {
+    .u-hidden-tbl {
+      display: none !important;
+    }
+  }
+
+  @media (width > 991px) {
+    .u-visible-tbl {
+      display: none !important;
+    }
+  }
+
+  @media (width <= 767px) {
+    .u-hidden-mbl {
+      display: none !important;
+    }
+  }
+
+  @media (width > 767px) {
+    .u-visible-mbl {
+      display: none !important;
+    }
+  }
+
+  @media (width <= 479px) {
+    .u-hidden-mbp {
+      display: none !important;
+    }
+  }
+
+  @media (width > 479px) {
+    .u-visible-mbp {
+      display: none !important;
+    }
+  }
+
+
+  /* Text opacity changes glyph fill, preserving native/theme color and box opacity.
+     Recompute on descendants so Rich Text links and accents retain their own colors.
+     The nearest text-opacity utility supplies the inherited percentage. */
+  .u-text-opacity-010 { --u-text-opacity: 10%; }
+  .u-text-opacity-020 { --u-text-opacity: 20%; }
+  .u-text-opacity-030 { --u-text-opacity: 30%; }
+  .u-text-opacity-040 { --u-text-opacity: 40%; }
+  .u-text-opacity-050 { --u-text-opacity: 50%; }
+  .u-text-opacity-060 { --u-text-opacity: 60%; }
+  .u-text-opacity-070 { --u-text-opacity: 70%; }
+  .u-text-opacity-080 { --u-text-opacity: 80%; }
+  .u-text-opacity-090 { --u-text-opacity: 90%; }
+
+  :where(.u-text-opacity-010, .u-text-opacity-020, .u-text-opacity-030, .u-text-opacity-040, .u-text-opacity-050, .u-text-opacity-060, .u-text-opacity-070, .u-text-opacity-080, .u-text-opacity-090),
+  :where(.u-text-opacity-010, .u-text-opacity-020, .u-text-opacity-030, .u-text-opacity-040, .u-text-opacity-050, .u-text-opacity-060, .u-text-opacity-070, .u-text-opacity-080, .u-text-opacity-090) :where(*) {
+    -webkit-text-fill-color: color-mix(in srgb, currentColor var(--u-text-opacity, 100%), transparent);
+  }
+
+  a.u-cover {
+    cursor: pointer;
+    }

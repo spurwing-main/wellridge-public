@@ -1,0 +1,9 @@
+  /* Designer only. Script-only Embeds: no 75px box and note, so nothing below them moves. */
+  html.wf-design-mode .w-embed.w-script {
+    min-height: 0;
+    margin-bottom: 0;
+    background-image: none;
+  }
+  html.wf-design-mode .w-embed.w-script::before {
+    content: none;
+  }

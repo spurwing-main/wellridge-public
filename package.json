@@ -6,9 +6,11 @@
     "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
   },
   "scripts": {
-    "build": "esbuild src/index.js --bundle --format=esm --minify --outfile=dist/bundle.js",
+    "build": "esbuild bundle=src/index.js styles=src/styles/index.css --bundle --format=esm --minify --outdir=dist --log-override:css-syntax-error=error",
+    "build:css": "esbuild src/styles/index.css --bundle --minify --outfile=dist/styles.css --log-override:css-syntax-error=error",
     "dev": "node dev.mjs",
     "tag": "node tag.mjs",
+    "tag:css": "node tag.mjs --css",
     "test": "vitest run",
     "test:watch": "vitest"
   },

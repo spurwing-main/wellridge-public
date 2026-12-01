@@ -1,0 +1,26 @@
+summary[data-accordion="trigger"] {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary[data-accordion="trigger"]::-webkit-details-marker {
+  display: none;
+}
+
+summary[data-accordion="trigger"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+summary[data-accordion="trigger"] [data-accordion="icon"] {
+  display: inline-block;
+  flex: none;
+}
+
+details[data-accordion="item"][open] > summary [data-accordion="icon"] {
+  rotate: 180deg;
+}
+
+details[data-accordion="item"][open] > summary [data-accordion-faq-plus] {
+  visibility: hidden;
+}

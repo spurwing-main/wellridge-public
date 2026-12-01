@@ -1,0 +1,278 @@
+  html {
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ::selection {
+    background: inherit;
+    color: inherit;
+  } */
+
+  /* One focus ring for every keyboard focus. Webflow's own a:hover, .w-input:focus and
+     .w-select:focus rules remove the outline, so these are named here to win over them. */
+  :focus-visible,
+  a:focus-visible,
+  .w-input:focus-visible,
+  .w-select:focus-visible {
+    outline: 0.125rem solid var(--_theme---focus);
+    outline-offset: 0.125rem;
+  }
+
+  /* iOS zooms into fields under 16px; the fluid root size can drop 1rem below 16px. */
+  @media screen and (max-width: 479px) {
+    .w-input,
+    .w-select {
+      font-size: max(1rem, 16px);
+    }
+  }
+
+  button,
+  [type='button'],
+  [type='submit'],
+  [type='reset'] {
+    touch-action: manipulation;
+  }
+
+  /* Button: a disabled button looks it and takes no clicks; no press scale for reduced motion. */
+  .button:is(:disabled, [aria-disabled='true']) {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button:active {
+      transform: none;
+    }
+  }
+
+  /* Video: the block keeps its ratio (16:9, or its Variant) before anything loads; the
+     play button shows once the script is ready (always in the Designer); the player
+     fills the same box. */
+  .video:not([data-video-ready]) [data-video-play] {
+    display: none;
+  }
+
+  html.wf-design-mode .video [data-video-play] {
+    display: flex;
+  }
+
+  .video > .plyr {
+    position: absolute;
+    inset: 0;
+  }
+
+  .video > .plyr video {
+    height: 100%;
+  }
+
+  /* Background video: the block fills its parent; content after it needs position:
+     relative to sit on top. The video the script adds covers the box like the poster. */
+  .video-background > video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* FAQ: every answer is open until the faq script closes it, so the page works without it.
+     A closed answer folds to nothing; the fold animates only once the script has set up.
+     Closing is quicker (200ms, ease-in) than opening (300ms, ease-out). */
+  .faq-item[data-accordion-open='false'] .faq-item_panel {
+    grid-template-rows: minmax(0, 0fr);
+  }
+
+  [data-accordion-ready] .faq-item_panel {
+    transition: grid-template-rows 200ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+
+  [data-accordion-ready] .faq-item[data-accordion-open='true'] .faq-item_panel {
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  .faq-item_trigger[aria-expanded='true'] .faq-item_icon {
+    transform: rotate(45deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .faq-item_trigger:hover .faq-item_question {
+      opacity: 0.7;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-accordion-ready] .faq-item_panel,
+    [data-accordion-ready] .faq-item[data-accordion-open='true'] .faq-item_panel,
+    .faq-item_icon {
+      transition-duration: 0.001ms;
+    }
+  }
+
+  /* Marquee: the marquee script loops the row. The row, track and item layout is on
+     their classes; the fade is here because Webflow drops calc() with a variable on a
+     class. The Marquee's Edge fade prop turns it on (Webflow writes True or False).
+     Set --marquee-fade on the row to change its width. */
+  [data-marquee-fade='true' i] {
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--marquee-fade, 3rem),
+      #000 calc(100% - var(--marquee-fade, 3rem)),
+      transparent
+    );
+  }
+
+  /* Reduced motion: the row stays still and scrolls by hand. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-marquee] {
+      overflow-x: auto;
+    }
+  }
+
+  /* Nav: the nav script sets data-menu-open on .nav, data-open on each .nav_group and
+     aria-expanded on each button. Below 992px the menu is a panel under the bar. */
+  .nav_group[data-open='true'] .nav_panel {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav_trigger[aria-expanded='true'] .nav_chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav[data-menu-open='true'] .nav_menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  html:has(.nav[data-menu-open='true']) {
+    overflow: hidden;
+  }
+
+  /* Menu icon: two bars (Style panel) cross into an X while the menu is open. */
+  .nav_toggle[aria-expanded='true'] .nav_toggle-bar {
+    width: 90%;
+  }
+
+  .nav_toggle[aria-expanded='true'] .nav_toggle-bar.is-top {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  .nav_toggle[aria-expanded='true'] .nav_toggle-bar.is-bottom {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .nav_link.w--current,
+  .nav_panel-link.w--current {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav_link:hover,
+    .nav_trigger:hover,
+    .nav_panel-link:hover {
+      background-color: var(--_color---black--010);
+    }
+  }
+
+  @media (width <= 991px) and (hover: hover) and (pointer: fine) {
+    .nav_link:hover,
+    .nav_trigger:hover,
+    .nav_panel-link:hover {
+      background-color: transparent;
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav_menu,
+    .nav_panel,
+    .nav_chevron,
+    .nav_toggle-bar {
+      transition-duration: 0.001ms;
+    }
+  }
+
+  /* Nav in the Designer: hover a dropdown to see and edit its links. */
+  @media (hover: hover) and (pointer: fine) {
+    html.wf-design-mode .nav_group:hover .nav_panel {
+      display: block;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+  }
+
+  /* Edit nav page: the Nav (in the Header, outside main) sits at the top of the page
+     with every menu open, one under another, so each link can be selected and edited. */
+  body:has([data-nav-edit]) .nav {
+    position: relative;
+  }
+
+  body:has([data-nav-edit]) .nav_bar {
+    height: auto;
+    padding-block: var(--_sizes---24);
+    flex-direction: column;
+    align-items: stretch;
+    row-gap: var(--_sizes---24);
+  }
+
+  body:has([data-nav-edit]) .nav_menu {
+    position: static;
+    padding: 0;
+    flex-direction: column;
+    align-items: stretch;
+    row-gap: var(--_sizes---24);
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  body:has([data-nav-edit]) .nav_links {
+    flex-direction: column;
+    align-items: stretch;
+    row-gap: 1rem;
+    width: 100%;
+  }
+
+  body:has([data-nav-edit]) .nav_group {
+    position: static;
+  }
+
+  body:has([data-nav-edit]) .nav_panel {
+    display: block;
+    position: static;
+    padding-top: 0;
+    border-bottom: 1px solid var(--_color---black--020);
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  body:has([data-nav-edit]) .nav_panel-list {
+    box-shadow: none;
+  }
+
+  body:has([data-nav-edit]) .nav_toggle {
+    display: none;
+  }
+
+  /* Footer links underline on hover. */
+  @media (hover: hover) and (pointer: fine) {
+    .footer_link:hover,
+    .footer_legal-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }

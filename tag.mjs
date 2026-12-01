@@ -22,7 +22,10 @@ const match = remote.match(/github\.com[/:]([^/]+)\/([^/]+?)(?:\.git)?$/);
 if (!match) refuse("The origin must be a GitHub repository.");
 const [, owner, repository] = match;
 
-const ref = process.argv[2] || "HEAD";
+const [mode, cssRef] = process.argv.slice(2);
+const isCss = mode === "--css";
+const ref = (isCss ? cssRef : mode) || "HEAD";
+const artifact = isCss ? "dist/styles.css" : "dist/bundle.js";
 let sha;
 try {
   sha = git("rev-parse", "--verify", `${ref}^{commit}`);
@@ -32,6 +35,13 @@ try {
 
 if (!git("branch", "-r", "--contains", sha, "--list", "origin/*")) {
   refuse(`${sha} is not on origin. Push it, then run git fetch.`);
+}
+
+let committed;
+try {
+  committed = execFileSync("git", ["show", `${sha}:${artifact}`], { stdio: ["ignore", "pipe", "ignore"] });
+} catch {
+  refuse(`${artifact} is missing at ${sha}.`);
 }
 
 // Only HEAD is built: node_modules matches its lockfile. An earlier commit is a
@@ -44,9 +54,8 @@ if (sha === git("rev-parse", "HEAD")) {
     execFileSync("tar", ["-xf", join(dir, "commit.tar"), "-C", dir]);
     symlinkSync(resolve("node_modules"), join(dir, "node_modules"));
     execFileSync("npm", ["run", "build", "--silent", "--", "--log-level=warning"], { cwd: dir, stdio: ["ignore", "ignore", "inherit"] });
-    const committed = execFileSync("git", ["show", `${sha}:dist/bundle.js`], { encoding: "utf8" });
-    if (readFileSync(join(dir, "dist/bundle.js"), "utf8") !== committed) {
-      problem = `dist/bundle.js at ${sha} is not built from that commit. Run npm run build and commit.`;
+    if (!readFileSync(join(dir, artifact)).equals(committed)) {
+      problem = `${artifact} at ${sha} is not built from that commit. Run npm run build and commit.`;
     }
   } catch {
     problem = `The build of ${sha} failed.`;
@@ -56,4 +65,8 @@ if (sha === git("rev-parse", "HEAD")) {
   if (problem) refuse(problem);
 }
 
-console.log(`\n<script src="https://cdn.jsdelivr.net/gh/${owner}/${repository}@${sha}/loader.js"></script>\n`);
+const baseUrl = `https://cdn.jsdelivr.net/gh/${owner}/${repository}@${sha}`;
+const tag = isCss
+  ? `<link rel="stylesheet" href="${baseUrl}/${artifact}">`
+  : `<script src="${baseUrl}/loader.js"></script>`;
+console.log(`\n${tag}\n`);

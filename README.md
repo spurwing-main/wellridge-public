@@ -1,10 +1,11 @@
 # Wellridge site code
 
-Site JavaScript, a commit-pinned loader and modules to copy into a project.
+Site JavaScript and custom CSS, with commit-pinned delivery to Webflow.
 
 ```text
 src/              source and module tests
 dist/bundle.js    generated bundle served from jsDelivr
+dist/styles.css   generated stylesheet served from jsDelivr
 loader.js         source selection and development panel
 library/          implemented modules and setup instructions
 docs/             loader settings and module-writing instructions
@@ -38,13 +39,37 @@ Run from the code repository.
 | `npm run dev` | Serve http://127.0.0.1:5500/bundle.js. |
 | `npm test` | Run tests once. |
 | `npm run test:watch` | Watch tests. |
-| `npm run build` | Generate the bundle. |
+| `npm run build` | Generate the JavaScript bundle and stylesheet. |
+| `npm run build:css` | Generate only `dist/styles.css`. |
 | `npm run tag` | Print the tag for the current commit. |
 | `npm run tag -- REF` | Print the tag for a specific Git revision. |
+| `npm run tag:css -- REF` | Print the stylesheet link for a Git revision. Omit `REF` to use the current commit. |
 
-`npm run tag` refuses a commit that is not on origin. For the current commit it
-also refuses a `dist/bundle.js` that was not built from it. An earlier commit is
-not rebuilt, so rollback uses the bundle checked when it was released.
+Both tag commands require a revision on origin and check that its generated file
+exists. For the current commit, they also verify it against a clean build. An
+earlier commit uses the generated file checked in at the time of that release.
+
+## Webflow custom CSS
+
+Use the Webflow Style panel for native styles. Maintain site-wide custom CSS
+in `src/styles/` and module styles in `src/modules/`. Register sources in
+`src/styles/index.css`, which preserves the cascade from the original Global
+Code embeds. Import shared styles once, including the rule set used by both
+Resources lists. Run `npm run build:css` after changing CSS.
+
+After the CSS revision is on origin, run `npm run tag:css` and verify that the
+pinned URL serves the expected `dist/styles.css`. Use the generated link in one
+Global Code embed at the start of its CSS group. During the switch, retain the
+SVG markup for `wellridge-logo-navy` and `wellridge-logo-cream`, marking their
+root SVGs with `data-wellridge-logo-filter="navy"` and
+`data-wellridge-logo-filter="cream"`. Mark the example map iframe in the Style
+guide with `data-wellridge-style-guide-map`. Those attributes replace the
+original inline positioning and border styles. Remove the migrated `<style>`
+blocks and the replaced inline declarations after the pinned URL is verified.
+Check the unpublished draft with the new link, including both proof logo
+filters, the Designer-only rules and at least one page beyond Home. For the
+first cutover, retain the original embed sources for rollback. Later CSS
+rollbacks can use a previously verified stylesheet link.
 
 ## Release
 
@@ -63,6 +88,6 @@ Content stays visible without the loading class. Check `readyTimeout` before rel
 
 ## Repository files
 
-Commit `dist/`: the CDN serves its bundle. `.gitattributes` keeps text endings
+Commit `dist/`: the CDN serves both generated files. `.gitattributes` keeps text endings
 consistent and marks generated files; `.gitignore` excludes dependencies,
 credentials and temporary files.

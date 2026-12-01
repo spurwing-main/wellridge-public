@@ -1,0 +1,44 @@
+.latest-resources {
+  --_theme---section--text: var(--_color---navy--100, #071c59);
+  padding-block: clamp(3rem, 4.23vw, 4rem) clamp(3.5rem, 6.4vw, 6rem);
+  background: var(--_color---cream--100, #ebe5d8);
+  color: var(--_theme---section--text);
+}
+
+.latest-resources_layout {
+  display: grid;
+  gap: clamp(1.5rem, 2.7vw, 2.5rem);
+  container: latest-resources / inline-size;
+}
+
+.latest-resources_header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.latest-resources_list .w-dyn-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--_general---grid--gutter, 1.25rem);
+}
+
+.latest-resources_list .w-dyn-item {
+  min-width: 0;
+}
+
+.latest-resources_list .w-dyn-item > :first-child {
+  height: 100%;
+}
+
+.latest-resources:not(:has(.w-dyn-list)) {
+  display: none;
+}
+
+@container latest-resources (min-width: 60rem) {
+  .latest-resources_list .w-dyn-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

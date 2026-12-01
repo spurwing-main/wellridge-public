@@ -1,0 +1,11 @@
+svg[data-wellridge-logo-filter] {
+  position: absolute;
+}
+
+svg[data-wellridge-logo-filter="navy"] {
+  pointer-events: none;
+}
+
+iframe[data-wellridge-style-guide-map] {
+  border: 0;
+}
