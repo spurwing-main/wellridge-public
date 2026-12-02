@@ -1,3 +1,23 @@
-	:root {
-      --motion-btn: 240ms cubic-bezier(0.22, 0.61, 0.36, 1);
-      }
+:root {
+	--motion-btn: 240ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.resource-card_media-inner {
+	transition: transform 0.2s ease;
+}
+
+.resource-card:hover .resource-card_media-inner {
+	transform: scale(1.05);
+}
+
+[data-hover-group]:has([data-hover-item]:hover) [data-hover-item]:not(:hover) {
+	opacity: 0.6;
+}
+
+.footer-link,
+.nav-link,
+.footer-social-link,
+.footer-legal-link,
+.ai-link {
+	transition: opacity 0.3s ease;
+}

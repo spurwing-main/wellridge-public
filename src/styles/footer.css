@@ -1,0 +1,9 @@
+/* Only the populated inner slot needs to offset the links' outside half-padding. */
+.footer-content[data-link-spacing="padded"] .footer-link-list > .footer-link-list:has(> [role="listitem"]) {
+	margin-block: -0.3125rem;
+}
+
+.footer-content[data-link-spacing="padded"] .footer-ai-list > .footer-ai-list:has(> [role="listitem"]),
+.footer-content[data-link-spacing="padded"] .footer-social-list > .footer-social-list:has(> [role="listitem"]) {
+	margin: -0.1875rem;
+}

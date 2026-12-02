@@ -1,184 +1,180 @@
 /* Wellridge Home Hero global CSS */
-.hero-home [data-hero-tab] { color: var(--_theme---section--text, #071c59); }
+.hero-home [data-hero-tab] {
+	color: var(--_theme---section--text, #071c59);
+}
 .hero-home [data-hero-tab][aria-selected="true"] {
-  background-color: var(--_color---navy--100, #071c59);
-  color: var(--_color---cream--100, #ece6da);
+	background-color: var(--_color---navy--100, #071c59);
+	color: var(--_color---cream--100, #ece6da);
 }
 .hero-home [data-hero-tab] > span,
-.hero-home .result-card :is(.result-card_metric, .result-card_note) { color: inherit; }
+.hero-home .result-card_panel:is(.result-card_metric, .result-card_note) {
+	color: inherit;
+}
 .hero-home [data-hero-tab]:focus-visible {
-  outline: 2px solid var(--_theme---focus, #071c59);
-  outline-offset: 2px;
+	outline: 2px solid var(--_theme---focus, #071c59);
+	outline-offset: 2px;
 }
-.hero-home [data-hero-panel][data-hero-inactive],
-.hero-home [data-hero-panel][hidden] { display: none; }
-.hero-home .hero-home_result-flow { position: static; width: auto; }
-.hero-home .hero-home_results-flow { display: grid; gap: .75rem; margin-top: .75rem; }
-
-/* Show both audience compositions on the editing canvas. */
-html.wf-design-mode:not(.wf-annotations) .hero-home .hero-home_heading { display: none; }
-html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel] {
-  --hero-editor-heading-margin: 2rem;
-  display: flow-root;
-  position: relative;
-}
-html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel] + [data-hero-panel] {
-  margin-top: clamp(3rem, 6vw, 6rem);
-}
-html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel]::before {
-  display: block;
-  width: 100%;
-  max-width: 42rem;
-  margin: var(--hero-editor-heading-margin) 0 1rem;
-  color: inherit;
-  font-family: var(--_type---ff--title, Arial), sans-serif;
-  font-size: var(--_type---title--2xl);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -.01em;
-  content: attr(data-hero-title);
+/* The first slot item is the readable fallback while the bundle is loading. */
+html:not(.wf-design-mode) .hero-home:not([data-home-hero-ready]) .hero-home_panel ~ .hero-home_panel,
+html:not(.wf-design-mode) .hero-home [data-hero-panel][data-hero-inactive],
+html:not(.wf-design-mode) .hero-home [data-hero-panel][hidden] {
+	display: none;
 }
 
-@media screen and (min-width: 992px) {
-  html.wf-design-mode:not(.wf-annotations) .hero-home .hero-home_tabs {
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    left: 0;
-  }
-  html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel] {
-    --hero-editor-heading-margin: 10.25rem;
-    min-height: 45.5rem;
-  }
-  html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel]::before {
-    width: 49%;
-    margin-bottom: 1.5rem;
-  }
+.result-card[data-result-theme="dark" i] .result-card_panel {
+	background-color: var(--_color---navy--100);
+	color: white;
+	--_theme---section--text: white;
 }
+
+@media (min-width: 992px) {
+	.result-card[data-result-theme="dark" i] .result-card_panel {
+		background-color: var(--_color---navy--070);
+	}
+
+	.hero-home .hero-home_media {
+		container-type: size;
+		container-name: media;
+		display: grid;
+		grid-template: auto / minmax(0, 1fr);
+		min-inline-size: 0;
+	}
+
+	.hero-home_media > .hero-home_picture {
+		grid-area: 1 / 1;
+		align-self: center;
+		justify-self: stretch;
+		inline-size: auto;
+		min-inline-size: 0;
+		margin-inline: var(--offset-l, 21cqw) 0;
+	}
+
+	.hero-home_picture > .hero-home_photo {
+		margin-inline-start: 0;
+	}
+
+	.hero-home_media > .hero-home_results {
+		--upper-position: clamp(0, var(--upper-y, 10), 100);
+		--lower-position: clamp(var(--upper-position), var(--lower-y, 58), 100);
+		--result-gap: 1rem;
+		--narrow-cap: 40cqw;
+		--wide-cap: 58cqw;
+
+		grid-area: 1 / 1;
+		place-self: stretch;
+		position: relative;
+		inset: auto;
+		z-index: 1;
+		display: flex;
+		flex-flow: column nowrap;
+		align-items: stretch;
+		gap: 0;
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.hero-home_results::before,
+	.hero-home_results::after {
+		content: "";
+		flex: 0 0 0px;
+	}
+
+	.hero-home_results::before {
+		flex-grow: var(--upper-position);
+	}
+
+	.hero-home_results::after {
+		flex-grow: calc(100 - var(--lower-position));
+	}
+
+	.hero-home_results > .result-card {
+		position: static;
+		inset: auto;
+		display: flex;
+		align-items: flex-start;
+		justify-content: flex-start;
+		flex: 0 0 auto;
+		gap: 0;
+		inline-size: auto;
+		min-inline-size: 0;
+		max-inline-size: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.hero-home_results > .result-card:first-child {
+		/* Extra height in this row becomes space between the cards. */
+		flex-grow: calc(var(--lower-position) - var(--upper-position));
+	}
+
+	.hero-home_results > .result-card:nth-child(2) {
+		margin-block-start: var(--result-gap);
+	}
+
+	.result-card[data-result-width="narrow" i] {
+		--result-cap: var(--narrow-cap);
+	}
+
+	.result-card[data-result-width="wide" i] {
+		--result-cap: var(--wide-cap);
+	}
+
+	.result-card::before {
+		content: "";
+		flex: 0 1 clamp(0px, var(--result-x, var(--default-x)), 100cqw);
+		min-inline-size: 0;
+	}
+
+	/* Use the settings on this instance, including when both cards share an embed ID. */
+	@supports (width: calc(attr(data-x type(<number>), 0) * 1px)) {
+		.hero-home_picture[data-hero-picture-offset] {
+			margin-inline-start: clamp(0px, calc(attr(data-hero-picture-offset type(<number>), 21) * 1cqw), 100cqw);
+		}
+		.hero-home_media > .hero-home_results[data-upper-y] {
+			--upper-y: attr(data-upper-y type(<number>), 10);
+		}
+		.hero-home_media > .hero-home_results[data-lower-y] {
+			--lower-y: attr(data-lower-y type(<number>), 58);
+		}
+		.hero-home_results > .result-card[data-x]::before {
+			--result-x: calc(attr(data-x type(<number>), 0) * 1cqw);
+		}
+	}
+
+	.result-card > .result-card_panel {
+		box-sizing: border-box;
+		flex: 0 0 auto;
+		inline-size: max-content;
+		min-inline-size: 0;
+		max-inline-size: min(100%, var(--result-cap, var(--default-cap)));
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+}
+
 .hero-home .hero-home_logo:is([data-hero-logo-color="Black"], [data-hero-logo-color="White"]) {
-  filter: url(#wellridge-logo-navy);
-}
-.hero-home .hero-home_badges { max-width: 100%; }
-.hero-home .hero-home_badges:not(:has(.hero-home_badge)),
-.hero-home .hero-home_trust-content:not(:has(.w-dyn-item)),
-.hero-home .hero-home_trust:not(:has(.hero-home_badge, .w-dyn-item)) {
-  display: none;
+	filter: url(#wellridge-logo-navy);
 }
 
-/* Identify each editing layout immediately above its generated headline. */
-html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel]::after {
-  position: absolute;
-  inset-block-start: calc(var(--hero-editor-heading-margin) - 1.375rem);
-  inset-inline-start: 0;
-  font-size: .75rem;
-  font-weight: 400;
-  line-height: 1.3;
-  opacity: .72;
-  pointer-events: none;
+/* On the canvas each slot item gets its own copy of the native layout grid.
+   Pass its responsive tracks through Webflow's display: contents slot. */
+html.wf-design-mode .hero-home_layout {
+	display: flex;
+	flex-direction: column;
 }
-
-html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel="in"]::after {
-  content: "Editing layout · Grow in Japan";
+html.wf-design-mode .hero-home_layout > .u-display-contents,
+html.wf-design-mode .hero-home_layout .hero-home_panel {
+	grid-template: inherit;
+	gap: inherit;
+	place-items: inherit;
+	min-height: inherit;
 }
-
-html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel="out"]::after {
-  content: "Editing layout · Go global from Japan";
+html.wf-design-mode .hero-home_layout .hero-home_panel {
+	display: grid;
+	align-self: stretch;
 }
-
-html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel] + [data-hero-panel] {
-  border-block-start: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-}
-
-/* Keep the two-column composition between the mobile and full desktop layouts. */
-@media (768px <= width < 1200px) {
-  .hero-home .hero-home_layout {
-    --hero-columns: minmax(0, 1fr) minmax(0, 1fr);
-    --hero-column-gap: clamp(1.5rem, 4vw, 3rem);
-    --hero-rows: repeat(4, max-content) minmax(min-content, 1fr);
-    display: grid;
-    grid-template-columns: var(--hero-columns);
-    grid-template-rows: var(--hero-rows);
-    column-gap: var(--hero-column-gap);
-    min-height: 0;
-  }
-
-  .hero-home .hero-home_tabs {
-    grid-area: 1 / 1 / 2 / -1;
-    justify-self: start;
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-home .hero-home_heading {
-    grid-area: 2 / 1;
-    width: auto;
-    margin-top: clamp(2rem, 5vw, 4rem);
-  }
-
-  .hero-home [data-hero-panel]:not([hidden], [data-hero-inactive]) {
-    display: grid;
-    grid-area: 1 / 1 / -1 / -1;
-    grid-template-columns: subgrid;
-    grid-template-rows: subgrid;
-  }
-
-  .hero-home .hero-home_intro {
-    grid-area: 3 / 1;
-    width: 100%;
-  }
-
-  .hero-home .hero-home_actions { grid-area: 4 / 1; }
-
-  .hero-home .hero-home_media {
-    grid-area: 1 / 2 / -1;
-    align-self: start;
-    position: static;
-    width: 100%;
-    max-width: none;
-  }
-
-  .hero-home .hero-home_results {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .75rem;
-    margin-top: .75rem;
-  }
-
-  .hero-home .hero-home_results > .hero-home_result-placement {
-    position: static;
-    width: auto;
-    min-width: 0;
-  }
-
-  .hero-home .hero-home_trust {
-    grid-area: 5 / 1;
-    align-self: start;
-    width: 100%;
-    margin-top: clamp(2rem, 4vw, 3rem);
-  }
-
-  html.wf-design-mode:not(.wf-annotations) .hero-home .hero-home_layout {
-    grid-template-rows: auto;
-  }
-
-  html.wf-design-mode:not(.wf-annotations) .hero-home .hero-home_tabs {
-    grid-area: auto / 1 / auto / -1;
-    position: relative;
-    inset: auto;
-    margin-bottom: 1rem;
-  }
-
-  html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel] {
-    --hero-editor-heading-margin: 2rem;
-    display: grid;
-    grid-area: auto / 1 / auto / -1;
-    grid-template-columns: subgrid;
-    grid-template-rows: var(--hero-rows);
-    min-height: 0;
-  }
-
-  html.wf-design-mode:not(.wf-annotations) .hero-home [data-hero-panel]::before {
-    grid-area: 2 / 1;
-    width: auto;
-  }
+html.wf-design-mode .hero-home_panel ~ .hero-home_panel {
+	margin-block-start: clamp(2rem, 4vw, 4rem);
 }

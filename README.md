@@ -36,7 +36,7 @@ Run from the code repository.
 | Command | Result |
 |---|---|
 | `npm install` | Install dependencies. |
-| `npm run dev` | Serve http://127.0.0.1:5500/bundle.js. |
+| `npm run dev` | Serve `/bundle.js` and `/styles.css` on `http://127.0.0.1:5500`. |
 | `npm test` | Run tests once. |
 | `npm run test:watch` | Watch tests. |
 | `npm run build` | Generate the JavaScript bundle and stylesheet. |
@@ -51,11 +51,27 @@ earlier commit uses the generated file checked in at the time of that release.
 
 ## Webflow custom CSS
 
-Use the Webflow Style panel for native styles. Maintain site-wide custom CSS
-in `src/styles/` and module styles in `src/modules/`. Register sources in
+Use the Webflow Style panel for native styles. Maintain custom CSS in
+`src/styles/` and JavaScript modules in `src/modules/`. Register CSS sources in
 `src/styles/index.css`, which preserves the cascade from the original Global
 Code embeds. Import shared styles once, including the rule set used by both
 Resources lists. Run `npm run build:css` after changing CSS.
+
+For local Webflow testing, run `npm run dev` and point the Global Code stylesheet
+link at your HTTPS tunnel to port `5500`, for example
+`https://wellridge.beta.localcan.dev/styles.css`. Refresh Preview to pick up CSS
+edits. Open `.tmp/styles.css` in VS Code to read the formatted dev output. The
+dev server updates it as you edit and keeps its source map in a separate file.
+`dist/styles.css` is the minified release build. Restore the pinned CDN link
+before sharing Preview or publishing to the review site.
+
+For colleague and client review, replace the local stylesheet link in
+**Global Code → Custom stylesheet** with the link from `npm run tag:css`.
+That uses the uploaded stylesheet from an exact Git commit over HTTPS, so
+reviewers can load the same CSS with your dev server and tunnel stopped.
+For a staging review, confirm the stylesheet loads after publishing to the
+Webflow staging domain, then share the staging page URL. Use a new commit and
+replace the link for each revision. Keep the prior link for rollback.
 
 After the CSS revision is on origin, run `npm run tag:css` and verify that the
 pinned URL serves the expected `dist/styles.css`. Use the generated link in one

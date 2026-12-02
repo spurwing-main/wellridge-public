@@ -9,13 +9,15 @@
 @import "./designer.css";
 @import "./home-hero.css";
 @import "./closing-cta.css";
-@import "../modules/nav-scroll.css";
+@import "./nav-scroll.css";
+@import "./footer.css";
 @import "./button.css";
-@import "../modules/accordions.css";
+@import "./accordions.css";
 @import "./home-responsive.css";
-@import "../modules/services.css";
-@import "../modules/diagnostic.css";
-@import "../modules/content-pages.css";
+@import "./services.css";
+@import "./diagnostic.css";
+@import "./content-pages.css";
+@import "./callouts.css";
 
 @import "./featured-case-studies.css";
 @import "./case-study-card.css";

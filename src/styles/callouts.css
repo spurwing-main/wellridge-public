@@ -1,0 +1,16 @@
+.photo-callout-row {
+	--position: clamp(0, var(--x, 50), 100);
+}
+
+.photo-callout-row::before,
+.photo-callout-row::after {
+	content: "";
+	flex-basis: 0;
+}
+
+.photo-callout-row::before {
+	flex-grow: var(--position);
+}
+.photo-callout-row::after {
+	flex-grow: calc(100 - var(--position));
+}

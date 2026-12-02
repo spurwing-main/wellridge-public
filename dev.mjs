@@ -1,19 +1,31 @@
 import { context } from "esbuild";
+import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 
 const port = Number.parseInt(process.env.PORT || "5500", 10);
-const build = await context({
+const stylesheetFile = ".tmp/styles.css";
+const script = await context({
   entryPoints: ["src/index.js"],
   bundle: true,
   format: "esm",
   sourcemap: "inline",
   write: false,
 });
+const stylesheet = await context({
+  entryPoints: ["src/styles/index.css"],
+  bundle: true,
+  minify: false,
+  outfile: stylesheetFile,
+  sourcemap: "linked",
+  logOverride: { "css-syntax-error": "error" },
+});
+await stylesheet.watch();
 
-async function getBundle() {
-  const result = await build.rebuild();
-  return result.outputFiles[0].text;
-}
+const routes = new Map([
+  ["/bundle.js", { build: script, contentType: "application/javascript" }],
+  ["/styles.css", { build: stylesheet, file: stylesheetFile, contentType: "text/css; charset=utf-8" }],
+  ["/styles.css.map", { build: stylesheet, file: `${stylesheetFile}.map`, contentType: "application/json" }],
+]);
 
 createServer(async (request, response) => {
   const path = new URL(request.url || "/", `http://${request.headers.host}`).pathname;
@@ -26,13 +38,15 @@ createServer(async (request, response) => {
     return;
   }
 
-  if (path === "/bundle.js") {
+  const route = routes.get(path);
+  if (route) {
     try {
-      const bundle = await getBundle();
-      response.writeHead(200, { "Content-Type": "application/javascript" });
-      response.end(bundle);
+      const { outputFiles } = await route.build.rebuild();
+      const contents = route.file ? await readFile(route.file) : outputFiles[0].contents;
+      response.writeHead(200, { "Content-Type": route.contentType });
+      response.end(contents);
     } catch (error) {
-      console.error("[dev] The build failed.", error);
+      console.error(`[dev] The build for ${path} failed.`, error);
       response.writeHead(500, { "Content-Type": "text/plain" });
       response.end(`The local build failed. ${error.message}`);
     }
@@ -43,4 +57,6 @@ createServer(async (request, response) => {
   response.end("Not found");
 }).listen(port, "127.0.0.1", () => {
   console.log(`The local bundle is at http://127.0.0.1:${port}/bundle.js`);
+  console.log(`The local stylesheet is at http://127.0.0.1:${port}/styles.css`);
+  console.log(`Open ${stylesheetFile} for the readable CSS build.`);
 });
