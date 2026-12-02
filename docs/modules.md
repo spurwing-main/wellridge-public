@@ -31,7 +31,7 @@ See [native accordions](accordions.md) for the Webflow markup and setup styles.
 
 ## Heading corner bloom
 
-Add `data-text-reveal` to an H1–H6 or its Webflow Title wrapper. Leave the
+Add `data-text-reveal` to an H1–H6, its Webflow Title wrapper or a blockquote. Leave the
 value empty. Remove the attribute from Paragraph wrappers and body copy so
 Webflow’s loading-state CSS also leaves them visible on first paint.
 
@@ -50,3 +50,51 @@ Increase `featherPct` for a wider fade or `blurPx` for a more defocused edge.
 Set `blurOpacity` to 0 to remove the blurred band. The same block controls
 easing, delay, scroll position, mask shape and origin. After editing, run
 `npm run build` in `public/` and reload the local heading preview.
+
+### Section triggers and staggered cards
+
+Put `data-text-reveal-trigger` on the section. Its top reaching the configured
+viewport position starts all the reveals belonging to it. Put
+`data-text-reveal-group` on the card grid or Webflow Collection List and
+`data-text-reveal-item` on each card or Collection Item. Inside a card,
+mark each part you want to animate with `data-text-reveal`. These parts
+start in DOM order. To reveal the whole card first, put `data-text-reveal`
+on the card itself as well. An item with no marked descendants reveals as a
+whole card. Leave both attributes off a card that should stay entirely static.
+
+```html
+<section data-text-reveal-trigger>
+  <h2 data-text-reveal>Our services</h2>
+  <div data-text-reveal-group>
+    <article data-text-reveal-item>
+      <img data-text-reveal src="strategy.jpg" alt="Strategy workshop">
+      <h3 data-text-reveal>Strategy</h3>
+      <p>This copy stays visible.</p>
+    </article>
+    <article data-text-reveal-item>
+      <h3 data-text-reveal>Marketing</h3>
+      <a data-text-reveal href="/marketing">Explore marketing</a>
+    </article>
+    <article data-text-reveal-item>
+      <h3 data-text-reveal>Commerce</h3>
+    </article>
+  </div>
+</section>
+```
+
+| Webflow attribute | Placement | Optional value in seconds |
+| --- | --- | --- |
+| `data-text-reveal-group` | Card grid or list | Gap between card starts, e.g. `0.20`. Defaults to `bloom.stagger` (0.12). |
+| `data-text-reveal-delay` | Same grid or list | Wait before the first card. Defaults to `bloom.groupDelay` (0.12), in addition to the shared `bloom.delay`. |
+| `data-text-reveal-item` | Each card | Gap between its marked parts. Defaults to `bloom.itemStagger` (0.06). |
+
+With these defaults and zero shared delay, the heading starts at 0ms. Card 1’s
+image and title start at 120ms and 180ms. Card 2’s title and link start at
+240ms and 300ms. Card 3’s title starts at 360ms. A numeric `0` removes the
+corresponding gap. Without a section trigger, the grid triggers its own group
+and standalone text triggers itself. Nested trigger sections start independently.
+
+Images, links and whole cards use the feathered mask and fade directly on
+their original element. Text headings, paragraphs explicitly marked inside a
+card, and blockquotes also support the separate blurred text layer. Keep the
+loading-state CSS on `[data-text-reveal]` so it hides just the marked parts.

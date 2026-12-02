@@ -150,3 +150,57 @@ it.each([
     Object.assign(bloom, saved);
   }
 });
+
+it("uses the section trigger and staggers only the marked parts of each card", async () => {
+  document.body.innerHTML = `
+    <section data-text-reveal-trigger>
+      <div data-text-reveal><h2 id="title">Services</h2></div>
+      <div data-text-reveal-group="0.20" data-text-reveal-delay="0.1">
+        <article data-text-reveal-item="0.05"><img id="image" data-text-reveal><h3 id="first" data-text-reveal>One</h3><p>Static</p></article>
+        <article data-text-reveal-item><h3>Two</h3><a id="link" data-text-reveal href="/">Read more</a></article>
+        <article data-text-reveal-item="0.04" data-text-reveal id="card"><h3 id="third" data-text-reveal>Three</h3></article>
+      </div>
+    </section>`;
+  const trigger = document.querySelector("section");
+  const originalLink = document.querySelector("#link");
+  await initTextReveal();
+  const tracks = gsap.timeline.mock.results.map(({ value }) => value.fromTo.mock.calls[0]);
+  expect(tracks.map(([node]) => node.id)).toEqual(["title", "image", "first", "link", "card", "third"]);
+  const offsets = [0, 0.1, 0.15, 0.3, 0.5, 0.54];
+  tracks.forEach((track, i) => expect(track[3]).toBeCloseTo(bloom.delay + offsets[i]));
+  expect(gsap.timeline.mock.calls.every(([opts]) => opts.scrollTrigger.trigger === trigger)).toBe(true);
+  expect(document.querySelector("#link")).toBe(originalLink);
+  expect(document.querySelector("p").childElementCount).toBe(0);
+  expect(document.querySelector("#card > h3").id).toBe("third");
+  await initTextReveal(trigger);
+  expect(gsap.timeline).toHaveBeenCalledTimes(6);
+});
+
+it("keeps group offsets on subtree init, supports zero stagger and isolates nested triggers", async () => {
+  document.body.innerHTML = `
+    <div data-text-reveal-group="0.3" id="grid" data-text-reveal-delay="0">
+      <article data-text-reveal-item><h3 data-text-reveal>A</h3></article>
+      <article data-text-reveal-item="0"><h3 data-text-reveal>B</h3><p data-text-reveal id="late">Selected copy</p>
+        <section data-text-reveal-trigger id="nested"><blockquote data-text-reveal>Quote</blockquote><p data-text-reveal>Static</p></section>
+      </article>
+    </div>`;
+  await initTextReveal(document.querySelector("#late"));
+  expect(gsap.timeline.mock.calls[0][0].scrollTrigger.trigger.id).toBe("grid");
+  expect(gsap.timeline.mock.results[0].value.fromTo.mock.calls[0][3]).toBeCloseTo(bloom.delay + 0.3);
+  await initTextReveal(document.querySelector("#nested"));
+  expect(gsap.timeline.mock.calls[1][0].scrollTrigger.trigger.id).toBe("nested");
+  expect(gsap.timeline.mock.results[1].value.fromTo.mock.calls[0][3]).toBe(bloom.delay);
+  expect(gsap.timeline).toHaveBeenCalledTimes(2);
+});
+
+it("animates the marked founder blockquote on its own and restores its text", async () => {
+  document.body.innerHTML = '<p>Meet the founder</p><blockquote class="founder-feature_quote" data-text-reveal>“I started Wellridge…”</blockquote>';
+  const quote = document.querySelector("blockquote");
+  const original = quote.firstChild;
+  await initTextReveal();
+  const [{ scrollTrigger, onComplete }] = gsap.timeline.mock.calls[0];
+  expect(scrollTrigger.trigger).toBe(quote);
+  expect(quote.querySelector("[aria-hidden]")).not.toBeNull();
+  onComplete();
+  expect(quote.firstChild).toBe(original);
+});

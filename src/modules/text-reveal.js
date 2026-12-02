@@ -7,7 +7,8 @@ export const bloom = {
 	fadeDuration: 0.8, // Seconds for the whole heading to reach baseOpacity.
 	delay: 0, // Seconds after the scroll trigger.
 	groupDelay: 0.12, // Seconds from the section reveal to the first item in a group.
-	stagger: 0.12, // Seconds between consecutive group items.
+	stagger: 0.12, // Seconds between consecutive cards.
+	itemStagger: 0.06, // Seconds between marked elements inside one card.
 	ease: [0.32, 0.16, 0.72, 1], // Cubic Bézier [x1, y1, x2, y2] or a GSAP name such as "power1.in".
 	triggerAtPct: 85, // Distance from the top of the viewport.
 	baseOpacity: 0.75, // 0–1. Visibility of the whole heading ahead of the bloom. Set to 0 for mask only.
@@ -41,32 +42,58 @@ const startRadius = `${-bloom.blurLeadPct}%`;
 const endRadius = `${100 + Math.max(bloom.featherPct, bloom.blurTrailPct) + 2}%`;
 
 function seconds(value, fallback) {
-	const n = Number(value);
-	return value?.trim() && Number.isFinite(n) && n >= 0 ? n : fallback;
+	const n = Number(value?.trim() || NaN);
+	return Number.isFinite(n) && n >= 0 ? n : fallback;
 }
 
-function timingFor(target, groups) {
-	const section = target.closest(triggerMarker);
-	let trigger = section ?? target;
-	let delay = bloom.delay;
-	let item = target.closest(itemMarker);
-	while (item) {
-		const group = item.parentElement?.closest(groupMarker);
-		if (!group || group.closest(triggerMarker) !== section) break;
-		if (!groups.has(group)) {
-			const members = [...group.querySelectorAll(itemMarker)].filter(member =>
-				member.parentElement.closest(groupMarker) === group && member.closest(triggerMarker) === section
-			);
-			groups.set(group, new Map(members.map((member, index) => [member, index])));
+// Read the schedule before inserting decorative copies. Walk the containing tree even for a
+// subtree init so a CMS card keeps its position among its siblings.
+function planReveals(root) {
+	const tree = root.getRootNode();
+	const selector = `${textBlocks},${marker},${itemMarker}`;
+	const nodes = [...tree.querySelectorAll(selector)];
+	if (tree.matches?.(selector)) nodes.unshift(tree);
+
+	const groupSizes = new Map();
+	const cards = new Map();
+	const plan = [];
+	for (const node of nodes) {
+		if (node.closest("[inert]")) continue;
+		const section = node.closest(triggerMarker);
+		const parentCard = cards.get(node.parentElement?.closest(itemMarker));
+		let card = parentCard?.section === section ? parentCard : null;
+		let wholeItem = false;
+		if (node.matches(itemMarker)) {
+			const group = node.parentElement?.closest(groupMarker);
+			if (group && group.closest(triggerMarker) === section) {
+				const index = groupSizes.get(group) ?? 0;
+				groupSizes.set(group, index + 1);
+				card = {
+					section,
+					trigger: section ?? card?.trigger ?? group,
+					start: (card?.start ?? bloom.delay) + seconds(group.dataset.textRevealDelay, bloom.groupDelay)
+						+ index * seconds(group.dataset.textRevealGroup, bloom.stagger),
+					step: seconds(node.dataset.textRevealItem, bloom.itemStagger),
+					count: 0,
+				};
+				cards.set(node, card);
+				// An item with no marked contents uses the existing whole-card reveal.
+				wholeItem = !node.querySelector(marker);
+			}
 		}
-		const index = groups.get(group).get(item);
-		if (index === undefined) break;
-		delay += seconds(group.dataset.textRevealDelay, bloom.groupDelay)
-			+ index * seconds(group.dataset.textRevealGroup, bloom.stagger);
-		if (!section) trigger = group;
-		item = group.closest(itemMarker);
+
+		// Inside cards the marker selects the exact element, including media and actions.
+		// Standalone Title wrappers still opt in their actual heading or quotation.
+		const selected = card
+			? wholeItem || node.matches(marker)
+			: node.matches(textBlocks) && node.closest(marker);
+		if (!selected) continue;
+		const delay = card ? card.start + card.step * card.count++ : bloom.delay;
+		if (root.contains(node) && !installed.has(node)) {
+			plan.push({ target: node, trigger: card?.trigger ?? section ?? node, delay });
+		}
 	}
-	return { trigger, delay };
+	return plan;
 }
 
 function addTextLayers(heading) {
@@ -97,7 +124,7 @@ function addTextLayers(heading) {
 	return {
 		base,
 		restore() {
-		const focused = doc.activeElement;
+			const focused = doc.activeElement;
 			const restoreFocus = sharp.contains(focused);
 			sharp.replaceWith(...sharp.childNodes);
 			base?.remove();
@@ -109,7 +136,7 @@ function addTextLayers(heading) {
 
 function revealTarget(target, motion, ease, { trigger, delay }) {
 	const view = target.ownerDocument.defaultView;
-	const isText = target.matches(textBlocks);
+	const isText = target.matches(`${textBlocks},p`);
 	if (target.matches(":focus-within") || (isText && !target.textContent.trim())) return;
 	const layers = isText ? addTextLayers(target) : null;
 	if (!isText) {
@@ -172,19 +199,12 @@ export async function initTextReveal(root = document) {
 	}
 	const recovered =
 		html.classList.contains("wellridge-ready") && !html.hasAttribute("data-modules-ready");
-	const candidates = `${textBlocks},${itemMarker}`;
-	const groups = new Map();
-	const targets = [...root.querySelectorAll(candidates)];
-	if (root.matches?.(candidates)) targets.unshift(root);
 	gsap.registerPlugin(ScrollTrigger, CustomEase);
 	const ease = Array.isArray(bloom.ease) ? CustomEase.create("", bloom.ease.join(",")) : bloom.ease;
-	for (const target of targets) {
-		const groupedItem = target.matches(itemMarker) && target.parentElement?.closest(groupMarker);
-		if (!groupedItem && !target.closest(marker)) continue;
-		if (installed.has(target) || target.closest("[inert]")) continue;
+	for (const timing of planReveals(root)) {
+		const { target } = timing;
 		installed.add(target);
 		if (recovered && target.getBoundingClientRect().top < view.innerHeight) continue;
-		const timing = timingFor(target, groups);
 		const motion = gsap.matchMedia();
 		motion.add("(prefers-reduced-motion: no-preference)", () =>
 			revealTarget(target, motion, ease, timing),
