@@ -93,6 +93,44 @@ describe("Home Hero audiences", () => {
     expect(tab(grow).tabIndex).toBe(-1);
   });
 
+  it("crossfades slotted content with one H1 and ignores a stale finish after a reversal", () => {
+    document.querySelector("h1").remove();
+    const tracks = [];
+    for (const key of [grow, global]) {
+      const item = panel(key);
+      item.innerHTML = `<div><h1 data-hero-heading><em>${key}</em></h1></div>`;
+      item.animate = item.firstElementChild.animate = (frames, timing) => {
+        const track = { frames, timing, cancel() {} };
+        tracks.push(track);
+        return track;
+      };
+    }
+    const title = panel(grow).querySelector("h1");
+    const emphasis = title.firstChild;
+    initHomeHero();
+    expect(tracks).toHaveLength(0);
+
+    tab(global).click();
+    expect(tracks.map(t => t.frames.map(f => f.opacity))).toEqual([[1, 0], [0, 1]]);
+    expect(tracks.map(t => t.timing.duration)).toEqual([240, 240]);
+    expect(panel(grow).hidden).toBe(false);
+    expect(panel(grow).inert).toBe(true);
+    expect(panel(grow).getAttribute("aria-hidden")).toBe("true");
+    expect(document.querySelectorAll("h1")).toHaveLength(1);
+    expect(panel(grow).contains(emphasis)).toBe(true);
+
+    tab(grow).click();
+    tracks[0].onfinish();
+    expect(panel(grow).hidden).toBe(false);
+    expect(panel(grow).inert).toBe(false);
+    expect(tab(grow).getAttribute("aria-selected")).toBe("true");
+    expect(panel(grow).querySelector("h1")).toBe(title);
+    expect(title.firstChild).toBe(emphasis);
+    tracks[2].onfinish();
+    expect(panel(global).hidden).toBe(true);
+    expect(document.querySelectorAll("h1")).toHaveLength(1);
+  });
+
   it.each([
     ["ja-JP", "", global], ["ja", `?audience=${grow}`, grow],
     ["en", `?audience=${global}`, global], ["ja", "?audience=invalid", global],

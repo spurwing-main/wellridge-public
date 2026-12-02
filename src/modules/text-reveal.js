@@ -10,7 +10,7 @@ export const bloom = {
 	stagger: 0.12, // Seconds between consecutive cards.
 	itemStagger: 0.06, // Seconds between marked elements inside one card.
 	ease: [0.32, 0.16, 0.72, 1], // Cubic Bézier [x1, y1, x2, y2] or a GSAP name such as "power1.in".
-	triggerAtPct: 85, // Distance from the top of the viewport.
+	triggerAtPct: 75, // Distance from the top of the viewport.
 	baseOpacity: 0.75, // 0–1. Visibility of the whole heading ahead of the bloom. Set to 0 for mask only.
 	origin: "10% 50%", // CSS position, e.g. "left top" or "50% 50%".
 	shape: "circle", // Use "ellipse" to follow the heading proportions or "circle" to expand evenly.
@@ -23,16 +23,24 @@ export const bloom = {
 	blurLeadPct: 10, // Fade in this far ahead of the edge.
 };
 
-const marker = "[data-text-reveal]";
-const triggerMarker = "[data-text-reveal-trigger]";
-const groupMarker = "[data-text-reveal-group]";
-const itemMarker = "[data-text-reveal-item]";
+export const rise = {
+	distancePx: 20,
+	duration: 0.45,
+	ease: "power2.out",
+};
+
+const marker = '[data-anim-reveal]:not([data-anim-reveal="off" i])';
+const triggerMarker = '[data-anim-reveal-trigger]:not([data-anim-reveal-trigger="off" i])';
+const groupMarker = "[data-anim-reveal-group]";
+const itemMarker = "[data-anim-reveal-item]";
 const textBlocks = "h1,h2,h3,h4,h5,h6,blockquote";
 const installed = new WeakSet();
 const gradient = `radial-gradient(${bloom.shape} farthest-corner at ${bloom.origin}, `;
 const edge = "var(--wr-bloom-edge)";
 const sharpMask = gradient + `black calc(${edge} - ${bloom.featherPct}%), transparent ${edge})`;
-const itemMask = gradient + `black calc(${edge} - ${bloom.featherPct}%), rgba(0,0,0,var(--wr-bloom-base,0)) ${edge})`;
+const itemMask =
+	gradient +
+	`black calc(${edge} - ${bloom.featherPct}%), rgba(0,0,0,var(--wr-bloom-base,0)) ${edge})`;
 const softMask =
 	gradient +
 	`transparent calc(${edge} - ${bloom.blurTrailPct}%), ` +
@@ -50,7 +58,7 @@ function seconds(value, fallback) {
 // subtree init so a CMS card keeps its position among its siblings.
 function planReveals(root) {
 	const tree = root.getRootNode();
-	const selector = `${textBlocks},${marker},${itemMarker}`;
+	const selector = `${marker},${itemMarker}`;
 	const nodes = [...tree.querySelectorAll(selector)];
 	if (tree.matches?.(selector)) nodes.unshift(tree);
 
@@ -65,29 +73,34 @@ function planReveals(root) {
 		let wholeItem = false;
 		if (node.matches(itemMarker)) {
 			const group = node.parentElement?.closest(groupMarker);
-			if (group && group.closest(triggerMarker) === section) {
+			if (
+				group &&
+				group.dataset.animRevealGroup.toLowerCase() !== "off" &&
+				group.closest(triggerMarker) === section
+			) {
 				const index = groupSizes.get(group) ?? 0;
 				groupSizes.set(group, index + 1);
+				const stagger = seconds(
+					group.dataset.animRevealStagger,
+					seconds(group.dataset.animRevealGroup, bloom.stagger),
+				);
 				card = {
 					section,
 					trigger: section ?? card?.trigger ?? group,
-					start: (card?.start ?? bloom.delay) + seconds(group.dataset.textRevealDelay, bloom.groupDelay)
-						+ index * seconds(group.dataset.textRevealGroup, bloom.stagger),
-					step: seconds(node.dataset.textRevealItem, bloom.itemStagger),
+					start:
+						(card?.start ?? bloom.delay) +
+						seconds(group.dataset.animRevealDelay, bloom.groupDelay) +
+						index * stagger,
+					step: seconds(node.dataset.animRevealItem, bloom.itemStagger),
 					count: 0,
 				};
 				cards.set(node, card);
 				// An item with no marked contents uses the existing whole-card reveal.
-				wholeItem = !node.querySelector(marker);
+				wholeItem = !node.hasAttribute("data-anim-reveal") && !node.querySelector(marker);
 			}
 		}
 
-		// Inside cards the marker selects the exact element, including media and actions.
-		// Standalone Title wrappers still opt in their actual heading or quotation.
-		const selected = card
-			? wholeItem || node.matches(marker)
-			: node.matches(textBlocks) && node.closest(marker);
-		if (!selected) continue;
+		if (!wholeItem && !node.matches(marker)) continue;
 		const delay = card ? card.start + card.step * card.count++ : bloom.delay;
 		if (root.contains(node) && !installed.has(node)) {
 			plan.push({ target: node, trigger: card?.trigger ?? section ?? node, delay });
@@ -134,16 +147,65 @@ function addTextLayers(heading) {
 	};
 }
 
-function revealTarget(target, motion, ease, { trigger, delay }) {
-	const view = target.ownerDocument.defaultView;
-	const isText = target.matches(`${textBlocks},p`);
-	if (target.matches(":focus-within") || (isText && !target.textContent.trim())) return;
+function addFade(target, timeline, ease, delay) {
+	// Only simple text needs decorative blur layers. Other content stays on its original nodes.
+	const isText =
+		target.matches(`${textBlocks},p`) &&
+		!target.querySelector(
+			`${marker},${itemMarker},img,picture,video,canvas,svg,iframe,button,input,select,textarea`,
+		);
 	const layers = isText ? addTextLayers(target) : null;
-	if (!isText) {
-		// Mask the card itself so its links, media and Webflow interactions retain their original nodes.
-		gsap.set(target, { maskImage: itemMask, "--wr-bloom-base": 0 });
+	if (!layers) gsap.set(target, { maskImage: itemMask, "--wr-bloom-base": 0 });
+	timeline.fromTo(
+		target,
+		{ "--wr-bloom-edge": startRadius },
+		{ "--wr-bloom-edge": endRadius, duration: bloom.bloomDuration, ease, immediateRender: true },
+		delay,
+	);
+	if (bloom.baseOpacity > 0) {
+		timeline.to(
+			layers?.base ?? target,
+			{
+				[layers ? "opacity" : "--wr-bloom-base"]: bloom.baseOpacity,
+				duration: bloom.fadeDuration,
+				ease: "power1.out",
+			},
+			delay,
+		);
 	}
 
+	return layers;
+}
+
+function addRise(target, timeline, delay) {
+	const style = target.ownerDocument.defaultView.getComputedStyle(target);
+	// Filter opacity multiplies the element's authored opacity, even under the site-head loading rule.
+	const filter = style.filter && style.filter !== "none" ? style.filter + " " : "";
+	const from = { filter: filter + "opacity(0)" };
+	const to = {
+		filter: filter + "opacity(1)",
+		duration: rise.duration,
+		ease: rise.ease,
+		immediateRender: true,
+	};
+	if (style.display === "inline" && style.position === "static") {
+		// Relative positioning moves a wrapping inline without changing its line breaks.
+		gsap.set(target, { position: "relative" });
+		from.top = rise.distancePx;
+		to.top = 0;
+	} else {
+		const y = parseFloat(gsap.getProperty(target, "y")) || 0;
+		from.y = y + rise.distancePx;
+		to.y = y;
+	}
+	timeline.fromTo(target, from, to, delay);
+}
+
+function revealTarget(target, motion, ease, { trigger, delay }) {
+	const view = target.ownerDocument.defaultView;
+	if (target.matches(":focus-within")) return;
+	const isUp = target.dataset.animReveal?.trim().toLowerCase() === "up";
+	if (!isUp && !view.CSS?.supports("mask-image", "radial-gradient(black, transparent)")) return;
 	const finish = () => motion.revert();
 	target.addEventListener("focusin", finish);
 	const reveal = gsap.timeline({
@@ -160,23 +222,9 @@ function revealTarget(target, motion, ease, { trigger, delay }) {
 		},
 		onComplete: finish,
 	});
-	reveal.fromTo(
-		target,
-		{ "--wr-bloom-edge": startRadius },
-		{ "--wr-bloom-edge": endRadius, duration: bloom.bloomDuration, ease, immediateRender: true },
-		delay,
-	);
-	if (bloom.baseOpacity > 0) {
-		reveal.to(
-			layers?.base ?? target,
-			{
-				[isText ? "opacity" : "--wr-bloom-base"]: bloom.baseOpacity,
-				duration: bloom.fadeDuration,
-				ease: "power1.out",
-			},
-			delay,
-		);
-	}
+	let layers;
+	if (isUp) addRise(target, reveal, delay);
+	else layers = addFade(target, reveal, ease, delay);
 
 	return () => {
 		target.removeEventListener("focusin", finish);
@@ -189,8 +237,12 @@ export async function initTextReveal(root = document) {
 	const view = doc.defaultView;
 	const html = doc.documentElement;
 	if (!view?.matchMedia || html.classList.contains("wf-design-mode")) return;
-	if (!root.closest?.(marker) && !root.matches?.(itemMarker) && !root.querySelector(`${marker},${itemMarker}`)) return;
-	if (!view.CSS?.supports("mask-image", "radial-gradient(black, transparent)")) return;
+	if (
+		!root.closest?.(marker) &&
+		!root.matches?.(itemMarker) &&
+		!root.querySelector(`${marker},${itemMarker}`)
+	)
+		return;
 	if (view.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
 	if (doc.fonts) {

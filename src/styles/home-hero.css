@@ -1,4 +1,14 @@
 /* Wellridge Home Hero global CSS */
+/* Reserve the fixed Nav's space inside the painted Hero, ahead of its authored content. */
+:where(body:not(:has([data-nav-edit]))) .header:has([data-wellridge-nav]):has(+ main > [data-home-hero]:first-child) {
+	block-size: 0;
+}
+:where(body:not(:has([data-nav-edit]))) .header:has([data-wellridge-nav]) + main > [data-home-hero]:first-child::before {
+	content: "";
+	display: block;
+	block-size: var(--nav--height);
+}
+
 .hero-home [data-hero-tab] {
 	color: var(--_theme---section--text, #071c59);
 }

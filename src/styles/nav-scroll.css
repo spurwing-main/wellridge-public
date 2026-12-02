@@ -1,11 +1,14 @@
+html:has(.header [data-wellridge-nav]) {
+	scroll-padding-block-start: var(--nav--height);
+}
+
 .header:has([data-wellridge-nav]) {
 	--wellridge-nav-navy: var(--_palette---navy--100, #071c59);
 	--wellridge-nav-cream: var(--_palette---cream--100, #ece6da);
 	--wellridge-nav-gold: var(--_palette---gold--100, #d4a96f);
 	--wellridge-nav-white: var(--_palette---white--100, #fff);
-	--wellridge-nav-height: 6.4375rem;
 	display: block;
-	block-size: var(--wellridge-nav-height);
+	block-size: var(--nav--height);
 }
 
 .header[data-wf--header--variant="transparent"] {
@@ -15,10 +18,20 @@
 .header [data-wellridge-nav] {
 	--nav-surface: var(--wellridge-nav-white);
 	--nav-foreground: var(--wellridge-nav-navy);
-	--nav-edge: transparent;
 	color: var(--nav-foreground);
 	background-color: var(--nav-surface);
-	box-shadow: inset 0 -2px var(--nav-edge);
+}
+
+.header [data-wellridge-nav]::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	inset-block-end: 0;
+	block-size: 2px;
+	background-color: var(--wellridge-nav-gold);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 1.3s ease;
 }
 
 .header[data-wf--header--variant="cream"] [data-wellridge-nav] {
@@ -41,8 +54,8 @@
 	--nav-foreground: var(--wellridge-nav-cream);
 }
 
-.header [data-wellridge-nav]:is([data-nav-scroll="shown"], [data-nav-scroll="hidden"]) {
-	--nav-edge: var(--wellridge-nav-gold);
+.header [data-wellridge-nav]:is([data-nav-scroll="shown"], [data-nav-scroll="hidden"])::after {
+	opacity: 1;
 }
 
 .header [data-wellridge-nav][data-nav-scroll] {
@@ -73,7 +86,7 @@
 }
 
 .header [data-wellridge-nav] .nav_bar {
-	height: var(--wellridge-nav-height);
+	height: var(--nav--height);
 }
 
 .header [data-wellridge-nav] .nav_logo svg {
@@ -178,10 +191,20 @@
 		gap: 0;
 	}
 	/* The slot contains one wrapper per link. Keep the two outside edges flush. */
-	.header [data-wellridge-nav] [data-link-spacing="padded"] .nav_slot > :not(:first-child) > .nav-link {
+	.header
+		[data-wellridge-nav]
+		[data-link-spacing="padded"]
+		.nav_slot
+		> :not(:first-child)
+		> .nav-link {
 		padding-inline-start: calc(var(--nav-link-gap) / 2);
 	}
-	.header [data-wellridge-nav] [data-link-spacing="padded"] .nav_slot > :not(:last-child) > .nav-link {
+	.header
+		[data-wellridge-nav]
+		[data-link-spacing="padded"]
+		.nav_slot
+		> :not(:last-child)
+		> .nav-link {
 		padding-inline-end: calc(var(--nav-link-gap) / 2);
 	}
 	.header [data-wellridge-nav] .nav_actions {
@@ -212,9 +235,6 @@
 }
 
 @media (max-width: 991px) {
-	.header:has([data-wellridge-nav]) {
-		--wellridge-nav-height: 3.625rem;
-	}
 	.header[data-wf--header--variant="transparent"] {
 		block-size: 0;
 	}
@@ -291,16 +311,17 @@
 		inline-size: 1.25rem;
 	}
 
-	.header [data-wellridge-nav][data-menu-open="true"] {
-		box-shadow: inset 0 -1px var(--wellridge-nav-gold);
+	.header [data-wellridge-nav][data-menu-open="true"]::after {
+		block-size: 1px;
+		opacity: 1;
 	}
 
 	.header [data-wellridge-nav] .nav_menu {
-		inset-block-start: var(--wellridge-nav-height);
+		inset-block-start: var(--nav--height);
 		inset-block-end: auto;
 		box-sizing: border-box;
-		min-block-size: min(31.1875rem, calc(100dvh - var(--wellridge-nav-height)));
-		max-block-size: calc(100dvh - var(--wellridge-nav-height));
+		min-block-size: min(31.1875rem, calc(100dvh - var(--nav--height)));
+		max-block-size: calc(100dvh - var(--nav--height));
 		padding: 0.875rem 1.25rem 2.5rem;
 		background-color: var(--nav-surface);
 		justify-content: space-between;
@@ -338,16 +359,6 @@
 	}
 }
 
-html:has(.header [data-wellridge-nav]) {
-	scroll-padding-block-start: 6.4375rem;
-}
-
-@media (max-width: 991px) {
-	html:has(.header [data-wellridge-nav]) {
-		scroll-padding-block-start: 3.625rem;
-	}
-}
-
 body:has([data-nav-edit]) .header:has([data-wellridge-nav]) {
 	block-size: auto;
 }
@@ -356,7 +367,8 @@ body:has([data-nav-edit]) .header [data-wellridge-nav] .nav_bar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.header [data-wellridge-nav][data-nav-scroll] {
+	.header [data-wellridge-nav][data-nav-scroll],
+	.header [data-wellridge-nav]::after {
 		transition: none;
 	}
 }

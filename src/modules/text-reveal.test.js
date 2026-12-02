@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { bloom, initTextReveal } from "./text-reveal.js";
+import { bloom, initTextReveal, rise } from "./text-reveal.js";
 
 vi.mock("gsap", () => ({
-  gsap: { registerPlugin: vi.fn(), matchMedia: vi.fn(), set: vi.fn(), timeline: vi.fn() },
+  gsap: { registerPlugin: vi.fn(), matchMedia: vi.fn(), set: vi.fn(), getProperty: vi.fn(() => 0), timeline: vi.fn() },
 }));
 vi.mock("gsap/ScrollTrigger", () => ({ ScrollTrigger: { maxScroll: vi.fn() } }));
 
@@ -29,10 +29,10 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-it("waits for fonts, then reveals each marked heading once and leaves paragraphs static", async () => {
+it("waits for fonts, then reveals each marked element once and leaves unmarked content static", async () => {
   document.body.innerHTML = `
-    <div class="title" data-text-reveal><h2 data-text-reveal>New heading</h2></div>
-    <h3 data-text-reveal="blur">Existing heading</h3><p data-text-reveal>Marked text</p>
+    <div class="title" data-anim-reveal><h2 data-anim-reveal>New heading</h2></div>
+    <h3 data-anim-reveal="blur">Existing heading</h3><p data-anim-reveal>Marked text</p>
     <p id="body-copy">Static intro</p><h4>Unmarked</h4>`;
   let loaded;
   Object.defineProperty(document, "fonts", {
@@ -45,9 +45,9 @@ it("waits for fonts, then reveals each marked heading once and leaves paragraphs
   expect(gsap.timeline).not.toHaveBeenCalled();
   loaded();
   await Promise.all(starts);
-  expect(gsap.timeline.mock.calls.map(([options]) => options.scrollTrigger.trigger.tagName)).toEqual(["H2", "H3"]);
+  expect(gsap.timeline.mock.calls.map(([options]) => options.scrollTrigger.trigger.tagName)).toEqual(["DIV", "H2", "H3", "P"]);
   expect(document.querySelector(".title > h2")).not.toBeNull();
-  expect(document.querySelectorAll("p span, h4 span")).toHaveLength(0);
+  expect(document.querySelectorAll("#body-copy span, h4 span")).toHaveLength(0);
   const { scrollTrigger } = gsap.timeline.mock.calls[0][0];
   const [, start, tween, position] = gsap.timeline.mock.results[0].value.fromTo.mock.calls[0];
   expect(start["--wr-bloom-edge"]).toBe(`${-bloom.blurLeadPct}%`);
@@ -64,7 +64,7 @@ it("waits for fonts, then reveals each marked heading once and leaves paragraphs
 });
 
 it("restores the same inline link and its focus when reached during the reveal", async () => {
-  document.body.innerHTML = '<h2 data-text-reveal="lines">Read <a id="more" href="/">more</a></h2>';
+  document.body.innerHTML = '<h2 data-anim-reveal="lines">Read <a id="more" href="/">more</a></h2>';
   const heading = document.querySelector("h2");
   const link = heading.querySelector("a");
   const markup = heading.innerHTML;
@@ -76,7 +76,7 @@ it("restores the same inline link and its focus when reached during the reveal",
 });
 
 it("fades the whole multiline heading under the radial mask and restores the original on completion", async () => {
-  document.body.innerHTML = '<h2 data-text-reveal>Real brands,<br><em>real results in Japan</em></h2>';
+  document.body.innerHTML = '<h2 data-anim-reveal>Real brands,<br><em>real results in Japan</em></h2>';
   const heading = document.querySelector("h2");
   const markup = heading.innerHTML;
   const emphasis = heading.querySelector("em");
@@ -112,17 +112,17 @@ it("fades the whole multiline heading under the radial mask and restores the ori
 
 it("leaves visible headings alone after the loader timeout", async () => {
   document.documentElement.classList.add("wellridge-ready");
-  document.body.innerHTML = '<h2 data-text-reveal>Already visible</h2>';
+  document.body.innerHTML = '<h2 data-anim-reveal>Already visible</h2>';
   await initTextReveal();
   expect(gsap.timeline).not.toHaveBeenCalled();
 });
 
 it("uses the section trigger and staggers marked items in a group", async () => {
   document.body.innerHTML = `
-    <section data-text-reveal-trigger>
-      <div data-text-reveal-group="0.25" data-text-reveal-delay="0.5">
-        <div data-text-reveal-item><h2>First</h2></div>
-        <div data-text-reveal-item><h2>Second</h2></div>
+    <section data-anim-reveal-trigger>
+      <div data-anim-reveal-group="0.25" data-anim-reveal-delay="0.5">
+        <div data-anim-reveal-item><h2>First</h2></div>
+        <div data-anim-reveal-item><h2>Second</h2></div>
       </div>
     </section>`;
   const section = document.querySelector("section");
@@ -132,6 +132,30 @@ it("uses the section trigger and staggers marked items in a group", async () => 
     .toEqual([bloom.delay + 0.5, bloom.delay + 0.75]);
 });
 
+it("schedules the joint Benefits media and title, then the body, with independent grid timing", async () => {
+  const grid = (stagger) => `<div data-anim-reveal-group="0.22" data-anim-reveal-stagger="${stagger}">
+    ${'<article data-anim-reveal-item="0.06"><div data-anim-reveal><img><h3>Card</h3></div><p data-anim-reveal>Body</p></article>'.repeat(3)}
+  </div>`;
+  document.body.innerHTML = `<section data-anim-reveal-trigger>${grid("0.16")}${grid("0")}${grid("invalid")}</section>`;
+  await initTextReveal();
+  const tracks = gsap.timeline.mock.results.map(({ value }) => value.fromTo.mock.calls[0]);
+  const offsets = [0,.06,.16,.22,.32,.38, 0,.06,0,.06,0,.06, 0,.06,.22,.28,.44,.50];
+  expect(tracks).toHaveLength(offsets.length);
+  tracks.forEach(([target,,,delay], i) => {
+    expect(target.tagName).toBe(i % 2 ? "P" : "DIV");
+    expect(delay).toBeCloseTo(bloom.delay + bloom.groupDelay + offsets[i]);
+  });
+});
+
+it("preserves standalone reveals on shared section instances with their group and trigger off", async () => {
+  document.body.innerHTML = `<section data-anim-reveal-trigger="off">
+    <h2 data-anim-reveal>Existing title</h2><div data-anim-reveal-group="off">
+      <article data-anim-reveal-item>Static card</article></div><p data-anim-reveal="off">Static CTA</p>
+    </section><div data-anim-reveal-group><article data-anim-reveal-item data-anim-reveal="off">Static</article></div>`;
+  await initTextReveal();
+  expect(gsap.timeline.mock.calls.map(([opts]) => opts.scrollTrigger.trigger.tagName)).toEqual(["H2"]);
+});
+
 it.each([
   { fadeDuration: 0.7, bloomDuration: 0.2 },
   { fadeDuration: 0.1, bloomDuration: 0.9 },
@@ -139,7 +163,7 @@ it.each([
   const saved = { fadeDuration: bloom.fadeDuration, bloomDuration: bloom.bloomDuration, baseOpacity: bloom.baseOpacity };
   try {
     Object.assign(bloom, timings, { baseOpacity: 0.18 });
-    document.body.innerHTML = '<h2 data-text-reveal>Real brands</h2>';
+    document.body.innerHTML = '<h2 data-anim-reveal>Real brands</h2>';
     await initTextReveal();
     const timeline = gsap.timeline.mock.results[0].value;
     const [, fade, fadeStart] = timeline.to.mock.calls[0];
@@ -153,12 +177,12 @@ it.each([
 
 it("uses the section trigger and staggers only the marked parts of each card", async () => {
   document.body.innerHTML = `
-    <section data-text-reveal-trigger>
-      <div data-text-reveal><h2 id="title">Services</h2></div>
-      <div data-text-reveal-group="0.20" data-text-reveal-delay="0.1">
-        <article data-text-reveal-item="0.05"><img id="image" data-text-reveal><h3 id="first" data-text-reveal>One</h3><p>Static</p></article>
-        <article data-text-reveal-item><h3>Two</h3><a id="link" data-text-reveal href="/">Read more</a></article>
-        <article data-text-reveal-item="0.04" data-text-reveal id="card"><h3 id="third" data-text-reveal>Three</h3></article>
+    <section data-anim-reveal-trigger>
+      <div id="title" data-anim-reveal="fade"><h2>Services</h2></div>
+      <div data-anim-reveal-group="0.20" data-anim-reveal-delay="0.1">
+        <article data-anim-reveal-item="0.05"><img id="image" data-anim-reveal><h3 id="first" data-anim-reveal>One</h3><p>Static</p></article>
+        <article data-anim-reveal-item><h3>Two</h3><a id="link" data-anim-reveal href="/">Read more</a></article>
+        <article data-anim-reveal-item="0.04" data-anim-reveal id="card"><h3 id="third" data-anim-reveal>Three</h3></article>
       </div>
     </section>`;
   const trigger = document.querySelector("section");
@@ -178,10 +202,10 @@ it("uses the section trigger and staggers only the marked parts of each card", a
 
 it("keeps group offsets on subtree init, supports zero stagger and isolates nested triggers", async () => {
   document.body.innerHTML = `
-    <div data-text-reveal-group="0.3" id="grid" data-text-reveal-delay="0">
-      <article data-text-reveal-item><h3 data-text-reveal>A</h3></article>
-      <article data-text-reveal-item="0"><h3 data-text-reveal>B</h3><p data-text-reveal id="late">Selected copy</p>
-        <section data-text-reveal-trigger id="nested"><blockquote data-text-reveal>Quote</blockquote><p data-text-reveal>Static</p></section>
+    <div data-anim-reveal-group="0.3" id="grid" data-anim-reveal-delay="0">
+      <article data-anim-reveal-item><h3 data-anim-reveal>A</h3></article>
+      <article data-anim-reveal-item="0"><h3 data-anim-reveal>B</h3><p data-anim-reveal id="late">Selected copy</p>
+        <section data-anim-reveal-trigger id="nested"><blockquote data-anim-reveal>Quote</blockquote><p>Static</p></section>
       </article>
     </div>`;
   await initTextReveal(document.querySelector("#late"));
@@ -194,7 +218,7 @@ it("keeps group offsets on subtree init, supports zero stagger and isolates nest
 });
 
 it("animates the marked founder blockquote on its own and restores its text", async () => {
-  document.body.innerHTML = '<p>Meet the founder</p><blockquote class="founder-feature_quote" data-text-reveal>“I started Wellridge…”</blockquote>';
+  document.body.innerHTML = '<p>Meet the founder</p><blockquote class="founder-feature_quote" data-anim-reveal>“I started Wellridge…”</blockquote>';
   const quote = document.querySelector("blockquote");
   const original = quote.firstChild;
   await initTextReveal();
@@ -203,4 +227,30 @@ it("animates the marked founder blockquote on its own and restores its text", as
   expect(quote.querySelector("[aria-hidden]")).not.toBeNull();
   onComplete();
   expect(quote.firstChild).toBe(original);
+});
+
+it("mixes fade and up on independently marked boxes and media within the same stagger", async () => {
+  document.body.innerHTML = `
+    <section data-anim-reveal-trigger><div data-anim-reveal-group data-anim-reveal-delay="0">
+      <article data-anim-reveal-item="0.1"><figure data-anim-reveal="fade"><img id="image"></figure>
+        <button data-anim-reveal="up" style="filter: grayscale(1)">Details</button></article>
+    </div></section><img data-anim-reveal="up" id="outside"><p>Static</p>`;
+  const image = document.querySelector("#image");
+  gsap.getProperty.mockReturnValueOnce(6);
+  await initTextReveal();
+  const tracks = gsap.timeline.mock.results.map(({value}) => value.fromTo.mock.calls[0]);
+  expect(tracks.map(([target]) => target.tagName)).toEqual(["FIGURE", "BUTTON", "IMG"]);
+  expect(tracks[1][1]).toMatchObject({ y: 6 + rise.distancePx, filter: "grayscale(1) opacity(0)" });
+  expect(tracks[1][2]).toMatchObject({ y: 6, filter: "grayscale(1) opacity(1)", duration: rise.duration });
+  expect(tracks[1][3] - tracks[0][3]).toBeCloseTo(0.1);
+  expect(document.querySelector("figure").firstElementChild).toBe(image);
+  expect(document.querySelector("button").childElementCount).toBe(0);
+});
+
+it("can rise on its own when gradient masks are unavailable", async () => {
+  vi.stubGlobal("CSS", { supports: () => false });
+  document.body.innerHTML = '<div data-anim-reveal="fade">Fade</div><div data-anim-reveal="up">Rise</div>';
+  await initTextReveal();
+  expect(gsap.timeline).toHaveBeenCalledTimes(1);
+  expect(gsap.timeline.mock.results[0].value.fromTo.mock.calls[0][0].textContent).toBe("Rise");
 });

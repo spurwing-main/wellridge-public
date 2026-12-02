@@ -57,21 +57,18 @@ Use the Webflow Style panel for native styles. Maintain custom CSS in
 Code embeds. Import shared styles once, including the rule set used by both
 Resources lists. Run `npm run build:css` after changing CSS.
 
-For local Webflow testing, run `npm run dev` and point the Global Code stylesheet
-link at your HTTPS tunnel to port `5500`, for example
-`https://wellridge.beta.localcan.dev/styles.css`. Refresh Preview to pick up CSS
-edits. Open `.tmp/styles.css` in VS Code to read the formatted dev output. The
-dev server updates it as you edit and keeps its source map in a separate file.
-`dist/styles.css` is the minified release build. Restore the pinned CDN link
-before sharing Preview or publishing to the review site.
+For local CSS testing in Webflow Designer, run `npm run dev` and point the
+stylesheet link in **Global Code → Custom stylesheet** at the dev server
+through your HTTPS tunnel to port `5500`, for example
+`https://wellridge.beta.localcan.dev/styles.css`. Reload Designer to pick up
+CSS edits. The dev server writes formatted CSS to `.tmp/styles.css` with a
+separate source map. `dist/styles.css` is the minified release build.
 
-For colleague and client review, replace the local stylesheet link in
-**Global Code → Custom stylesheet** with the link from `npm run tag:css`.
-That uses the uploaded stylesheet from an exact Git commit over HTTPS, so
-reviewers can load the same CSS with your dev server and tunnel stopped.
-For a staging review, confirm the stylesheet loads after publishing to the
-Webflow staging domain, then share the staging page URL. Use a new commit and
-replace the link for each revision. Keep the prior link for rollback.
+For colleague and client review, build and push the CSS revision, then use
+`npm run tag:css` to replace the dev link with the commit-pinned link in
+Global Code. Publish to staging and confirm the published page loads that
+pin. Restore the dev link in the unpublished draft to continue working.
+Keep the prior pinned link for rollback.
 
 After the CSS revision is on origin, run `npm run tag:css` and verify that the
 pinned URL serves the expected `dist/styles.css`. Use the generated link in one
