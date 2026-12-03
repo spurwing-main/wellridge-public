@@ -7,7 +7,7 @@ html:has(.header [data-wellridge-nav]) {
 	--wellridge-nav-cream: var(--_palette---cream--100, #ece6da);
 	--wellridge-nav-gold: var(--_palette---gold--100, #d4a96f);
 	--wellridge-nav-white: var(--_palette---white--100, #fff);
-	display: block;
+	display: contents;
 	block-size: var(--nav--height);
 }
 

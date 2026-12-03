@@ -1,9 +1,10 @@
 /* Wellridge Home Hero global CSS */
 /* Reserve the fixed Nav's space inside the painted Hero, ahead of its authored content. */
-:where(body:not(:has([data-nav-edit]))) .header:has([data-wellridge-nav]):has(+ main > [data-home-hero]:first-child) {
-	block-size: 0;
-}
-:where(body:not(:has([data-nav-edit]))) .header:has([data-wellridge-nav]) + main > [data-home-hero]:first-child::before {
+
+:where(body:not(:has([data-nav-edit])))
+	.header:has([data-wellridge-nav])
+	+ main
+	> [data-section]:first-child::before {
 	content: "";
 	display: block;
 	block-size: var(--nav--height);
@@ -25,7 +26,10 @@
 	outline-offset: 2px;
 }
 /* The first slot item is the readable fallback while the bundle is loading. */
-html:not(.wf-design-mode) .hero-home:not([data-home-hero-ready]) .hero-home_panel ~ .hero-home_panel,
+html:not(.wf-design-mode)
+	.hero-home:not([data-home-hero-ready])
+	.hero-home_panel
+	~ .hero-home_panel,
 html:not(.wf-design-mode) .hero-home [data-hero-panel][data-hero-inactive],
 html:not(.wf-design-mode) .hero-home [data-hero-panel][hidden] {
 	display: none;
@@ -140,7 +144,11 @@ html:not(.wf-design-mode) .hero-home [data-hero-panel][hidden] {
 	/* Use the settings on this instance, including when both cards share an embed ID. */
 	@supports (width: calc(attr(data-x type(<number>), 0) * 1px)) {
 		.hero-home_picture[data-hero-picture-offset] {
-			margin-inline-start: clamp(0px, calc(attr(data-hero-picture-offset type(<number>), 21) * 1cqw), 100cqw);
+			margin-inline-start: clamp(
+				0px,
+				calc(attr(data-hero-picture-offset type(<number>), 21) * 1cqw),
+				100cqw
+			);
 		}
 		.hero-home_media > .hero-home_results[data-upper-y] {
 			--upper-y: attr(data-upper-y type(<number>), 10);

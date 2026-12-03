@@ -76,7 +76,7 @@
 .services-checklist_copy > p { font-size: 1.125rem; }
 .services-checklist_photo { aspect-ratio: 32 / 31; }
 
-.services-checklist_items {
+ul.services-checklist_items {
   display: grid;
   gap: 1rem;
   margin: 0;
@@ -89,8 +89,36 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.75rem;
   align-items: start;
+}
+
+.services-checklist_items > li,
+.services-checklist_items.w-richtext > ul > li {
   font-size: 1.25rem;
   font-weight: 500;
+}
+
+.services-checklist_items.w-richtext > ul {
+  margin: 0;
+  padding-inline-start: 0;
+  list-style: disc outside;
+}
+
+.services-checklist_items.w-richtext > ul > li {
+  position: relative;
+  padding-inline-start: 2rem;
+}
+
+.services-checklist_items.w-richtext > ul > li + li { margin-block-start: 1rem; }
+.services-checklist_items.w-richtext > ul > li::marker { color: transparent; }
+
+.services-checklist_items.w-richtext > ul > li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: max(0px, calc((1lh - 1.25rem) / 2));
+  inset-inline-start: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background: url("https://cdn.prod.website-files.com/6afec724b3df3502c6a64c49/6b0df90146ab4f3bcb9d4e64_wellridge-services-check.svg") center / contain no-repeat;
 }
 
 .services_check {
@@ -191,7 +219,8 @@
   .services-card,
   .services-timeline_stages { grid-template-columns: minmax(0, 1fr); }
   .services-hero_photo { block-size: clamp(17rem, 78vw, 28rem); }
-  .services-checklist_items > li { font-size: 1.125rem; }
+  .services-checklist_items > li,
+  .services-checklist_items.w-richtext > ul > li { font-size: 1.125rem; }
   .services-details { padding-inline: 1rem; }
   .services-card_photo { min-block-size: clamp(15rem, 62vw, 24rem); }
   .services-card_offers { grid-template-columns: minmax(0, 1fr); }
