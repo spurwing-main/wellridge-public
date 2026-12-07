@@ -28,6 +28,7 @@
   root.dataset.projectNamespace = namespace;
   root.classList.remove(readyClass);
   root.classList.add(loadingClass);
+  root.classList.toggle(`${namespace}-reveal-demo`, params.get("animations") === "1");
 
   let readyTimer;
   const setReady = () => {

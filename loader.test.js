@@ -113,6 +113,19 @@ describe("loader", () => {
     expect(document.documentElement.classList.contains("wellridge-loading")).toBe(false);
   });
 
+  it("opts into first-paint hiding only on the current demo URL", async () => {
+    for (const [url, enabled] of [
+      ["/?source=review&animations=1", true], ["/", false],
+      ["/?animations=0", false], ["/?animations=true", false],
+    ]) {
+      window.history.replaceState(null, "", url);
+      await runLoader();
+      expect(document.documentElement.matches(".wellridge-loading.wellridge-reveal-demo")).toBe(enabled);
+      window.wellridge.boot.ready();
+      expect(document.documentElement.matches(".wellridge-loading.wellridge-reveal-demo")).toBe(false);
+    }
+  });
+
   it("uses the live bundle if the local module load fails", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     window.history.replaceState({}, "", "/?env=local");

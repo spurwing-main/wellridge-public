@@ -237,6 +237,7 @@ export async function initTextReveal(root = document) {
 	const view = doc.defaultView;
 	const html = doc.documentElement;
 	if (!view?.matchMedia || html.classList.contains("wf-design-mode")) return;
+	if (new URLSearchParams(view.location.search).get("animations") !== "1") return;
 	if (
 		!root.closest?.(marker) &&
 		!root.matches?.(itemMarker) &&

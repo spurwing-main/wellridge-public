@@ -115,12 +115,7 @@ module is still pending or after a failed bundle load. It removes `example-loadi
 and adds `example-ready`; the timeout and ready class recover visibility, not
 prove module startup finished or succeeded.
 
-Gate hidden animation states only on the loading class:
-
-```css
-html.example-loading [data-anim] { opacity: 0; }
-html.example-ready [data-anim] { opacity: 1; }
-```
-
-Content must remain visible when the loader does not run and the loading class
-is absent. Do not hide content merely because the ready class is absent.
+For text and card entrances, the loader adds `example-reveal-demo` only when
+the current URL requests `animations=1`. The [site-head rule](modules.md#element-reveals)
+requires both the demo and loading classes and respects reduced motion.
+Ordinary visits and pages without JavaScript keep their authored visibility.

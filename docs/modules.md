@@ -31,6 +31,12 @@ See [native accordions](accordions.md) for the Webflow markup and setup styles.
 
 ## Element reveals
 
+Entrances run only when the current page URL includes `?animations=1` (or
+`&animations=1` alongside other parameters) and the visitor allows motion.
+Ordinary visits, including `?animations=0`, show the text and cards immediately.
+The choice lasts for that URL only. Nav and Footer link hovers and the Footer W
+use their own styles and module.
+
 Set `data-anim-reveal` on the element that should animate. A wrapper reveals
 its contents together. Mark separate descendants when they should start at
 different times. Images, links, cards, paragraphs and quotes can all be direct
@@ -50,8 +56,8 @@ The Webflow site-head loading rule uses the same attribute.
 
 ```css
 @media screen and (prefers-reduced-motion: no-preference) {
-  html.wellridge-loading:not(.wf-design-mode) [data-anim-reveal]:not([data-anim-reveal="off" i]):not(:focus-within),
-  html.wellridge-loading:not(.wf-design-mode) [data-anim-reveal-group]:not([data-anim-reveal-group="off" i]) [data-anim-reveal-item]:not([data-anim-reveal], :has([data-anim-reveal]:not([data-anim-reveal="off" i])), :focus-within) {
+  html.wellridge-loading.wellridge-reveal-demo:not(.wf-design-mode) [data-anim-reveal]:not([data-anim-reveal="off" i]):not(:focus-within),
+  html.wellridge-loading.wellridge-reveal-demo:not(.wf-design-mode) [data-anim-reveal-group]:not([data-anim-reveal-group="off" i]) [data-anim-reveal-item]:not([data-anim-reveal], :has([data-anim-reveal]:not([data-anim-reveal="off" i])), :focus-within) {
     opacity: 0;
   }
 }

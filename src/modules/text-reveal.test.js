@@ -11,6 +11,7 @@ vi.mock("gsap/ScrollTrigger", () => ({ ScrollTrigger: { maxScroll: vi.fn() } }))
 vi.mock("gsap/CustomEase", () => ({ CustomEase: { create: vi.fn(() => t => t) } }));
 
 beforeEach(() => {
+  window.history.replaceState(null, "", "/?animations=1");
   vi.stubGlobal("CSS", { supports: () => true });
   vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: false })));
   gsap.timeline.mockImplementation(() => ({ fromTo: vi.fn(), to: vi.fn() }));
@@ -21,12 +22,40 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  window.history.replaceState(null, "", "/");
   document.body.replaceChildren();
   delete document.fonts;
   document.documentElement.classList.remove("wellridge-ready");
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   vi.clearAllMocks();
+});
+
+it.each(["/", "/?animations=0", "/?animations=true", "/?animations=", "/?other=1#animations=1"])(
+  "leaves text, marked children and whole-card fallbacks untouched at %s",
+  async url => {
+    window.history.replaceState(null, "", url);
+    document.body.innerHTML = `<section data-anim-reveal-trigger>
+      <h2 data-anim-reveal="fade">A heading</h2><p data-anim-reveal="up">An intro</p>
+      <div data-anim-reveal-group><article data-anim-reveal-item>Whole card</article>
+      <article data-anim-reveal-item><p data-anim-reveal>Card text</p></article></div>
+    </section>`;
+    const original = document.body.innerHTML;
+    await initTextReveal();
+    await initTextReveal(document.querySelector("section"));
+    expect(document.body.innerHTML).toBe(original);
+    expect(gsap.registerPlugin).not.toHaveBeenCalled();
+    expect(gsap.timeline).not.toHaveBeenCalled();
+  }
+);
+
+it("honours reduced motion even on the demo URL", async () => {
+  window.history.replaceState(null, "", "/?source=review&animations=1");
+  vi.stubGlobal("matchMedia", vi.fn(query => ({ matches: query === "(prefers-reduced-motion: reduce)" })));
+  document.body.innerHTML = '<h2 data-anim-reveal>Readable heading</h2>';
+  await initTextReveal();
+  expect(gsap.timeline).not.toHaveBeenCalled();
+  expect(document.querySelector("h2").childElementCount).toBe(0);
 });
 
 it("waits for fonts, then reveals each marked element once and leaves unmarked content static", async () => {
