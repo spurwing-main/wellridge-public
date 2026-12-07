@@ -1,26 +1,34 @@
 summary[data-accordion="trigger"] {
-  cursor: pointer;
-  list-style: none;
+	cursor: pointer;
+	list-style: none;
 }
 
 summary[data-accordion="trigger"]::-webkit-details-marker {
-  display: none;
+	display: none;
 }
 
 summary[data-accordion="trigger"]:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -2px;
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
 }
 
 summary[data-accordion="trigger"] [data-accordion="icon"] {
-  display: inline-block;
-  flex: none;
+	display: inline-block;
+	flex: none;
 }
 
 details[data-accordion="item"][open] > summary [data-accordion="icon"] {
-  rotate: 180deg;
+	rotate: 180deg;
 }
 
 details[data-accordion="item"][open] > summary [data-accordion-faq-plus] {
-  visibility: hidden;
+	visibility: hidden;
+}
+
+.faq-item > details[data-accordion="item"][open] > summary .faq-item_icon-v {
+	transform: rotate(90deg);
+}
+
+.faq_list .faq-item:not(:first-child) {
+	border-block-start: 1px solid var(--_color---navy--100);
 }
