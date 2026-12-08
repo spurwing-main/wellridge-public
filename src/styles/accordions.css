@@ -32,3 +32,32 @@ details[data-accordion="item"][open] > summary [data-accordion-faq-plus] {
 .faq_list .faq-item:not(:first-child) {
 	border-block-start: 1px solid var(--_color---navy--100);
 }
+
+.faq-item > details:not([open]) > .faq-item_trigger::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 100%;
+	inset-inline: 0;
+	block-size: calc(var(--faq--padding-block) - var(--faq--gap));
+}
+
+@media (width <= 767px) {
+	.faq_list .faq-item:first-child {
+		padding-top: 0.25rem;
+	}
+	.faq_list .faq-item:last-child {
+		padding-bottom: 0.25rem;
+	}
+	.faq_list .faq-item:not(:first-child) {
+		border-block-start-color: transparent;
+	}
+
+	.faq-item:not(:first-child):after {
+		content: "";
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline: var(--faq--padding-inline);
+		pointer-events: none;
+		border-block-start: 1px solid var(--_color---navy--100);
+	}
+}

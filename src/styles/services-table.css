@@ -1,0 +1,163 @@
+.services-comparison_scroll {
+	max-inline-size: 100%;
+	overflow-x: auto;
+	--th-fs: clamp(1.125rem, calc(1rem + 0.27vw), 1.25rem);
+	--td-fs: clamp(1rem, calc(0.875rem + 0.275vw), 1.125rem);
+	--comparison-heading-height: clamp(5.25rem, 6.35vw, 6rem);
+	--comparison-row-height: clamp(4.75rem, 5.56vw, 5.25rem);
+}
+
+.services-comparison_scroll table {
+	min-inline-size: 42rem;
+	inline-size: 100%;
+	table-layout: fixed;
+	border-collapse: separate;
+	border-spacing: 0;
+	color: var(--_color---navy--100);
+	font-family: var(--_type---ff--body, inherit);
+}
+
+.services-comparison_scroll :is(th, td) {
+	box-sizing: border-box;
+	padding-block: clamp(0.8125rem, 1.06vw, 1rem);
+	padding-inline: clamp(0.75rem, 1.6vw, 1.5rem);
+	border: 0;
+	border-block-end: 1px solid var(--_color---navy--100);
+	text-align: start;
+	vertical-align: middle;
+	overflow-wrap: anywhere;
+}
+
+.services-comparison_scroll thead th {
+	block-size: calc(var(--comparison-heading-height) + 1px);
+	font-family: var(--_type---ff--title, inherit);
+	font-size: var(--th-fs);
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.services-comparison_scroll tbody :is(th, td) {
+	block-size: calc(var(--comparison-row-height) + 1px);
+	font-size: var(--td-fs);
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+.services-comparison_scroll tr > :first-child {
+	padding-inline-start: 0;
+}
+
+/* Keep the corner cell in the column grid and its label in the accessibility tree. */
+.services-comparison_scroll thead th[data-table-hidden-cell] {
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+	text-shadow: none;
+}
+
+.services-comparison_scroll tr > :last-child {
+	border-block-end-color: var(--_color---cream--100);
+	background-color: var(--_color---navy--100);
+	color: var(--_color---cream--100);
+}
+
+.services-comparison_scroll thead th:last-child {
+	position: relative;
+	isolation: isolate;
+	border-radius: 0.75rem 0.75rem 0 0;
+	color: var(--_color---gold--100);
+}
+
+.services-comparison_scroll thead th:last-child::before {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border-radius: inherit;
+	content: "";
+	background-color: var(--_color---cream--100);
+	opacity: 0.08;
+	mask: url("https://cdn.prod.website-files.com/6afec724b3df3502c6a64c49/6b0977d5286a8d54c797fd5e_wellridge-w-footer-graphic.svg")
+		right top / auto var(--comparison-heading-height) no-repeat;
+	pointer-events: none;
+}
+
+.services-comparison_scroll tbody tr:last-child > :is(th, td) {
+	block-size: var(--comparison-row-height);
+	border-block-end: 0;
+}
+
+.services-comparison_scroll tbody tr:last-child > :last-child {
+	border-radius: 0 0 0.75rem 0.75rem;
+}
+
+@media (max-width: 767px) {
+	.services-comparison > .container {
+		padding-inline: max(var(--container--padding-inline, 0px), 1.25rem);
+	}
+
+	.services-comparison_scroll[data-comparison-cards-ready] {
+		display: none;
+	}
+
+	.services-comparison_cards {
+		--comparison-cards-display: grid;
+		gap: 1.75rem;
+		font-family: var(--_type---ff--body, inherit);
+	}
+
+	.services-comparison_card {
+		min-inline-size: 0;
+		padding: 1.25rem;
+		border-radius: 0.75rem;
+		background: var(--_color---cream--100);
+		color: var(--_color---navy--100);
+		overflow-wrap: anywhere;
+	}
+
+	.services-comparison_card:last-child {
+		background: var(--_color---navy--100);
+		color: var(--_color---cream--100);
+	}
+
+	.services-comparison_card h3 {
+		margin: 0 0 0.75rem;
+		font-family: var(--_type---ff--title, inherit);
+		font-size: 1.375rem;
+		font-weight: 500;
+		line-height: 1.1818;
+	}
+
+	.services-comparison_card dl,
+	.services-comparison_card dd {
+		margin: 0;
+	}
+
+	.services-comparison_card dl > div {
+		display: grid;
+		gap: 0.25rem;
+		padding-block: 0.75rem;
+		border-block-start: 1px solid currentColor;
+	}
+
+	.services-comparison_card dl > :last-child {
+		padding-block-end: 0;
+	}
+
+	.services-comparison_card dt {
+		color: color-mix(in srgb, currentColor 75%, transparent);
+		font-size: 0.75rem;
+		line-height: 1.1667;
+	}
+
+	.services-comparison_card dd {
+		font-size: 1rem;
+		line-height: 1.25;
+	}
+
+	.services-comparison_cards + .services-actions {
+		flex-direction: column;
+	}
+
+	.services-comparison_cards + .services-actions .button {
+		inline-size: 100%;
+	}
+}

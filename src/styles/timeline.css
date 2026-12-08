@@ -1,0 +1,21 @@
+.timeline_list > li {
+	display: grid;
+	align-content: start;
+	gap: 0.75rem;
+	padding-block-start: 1rem;
+	border-block-start: 1px solid var(--_palette---gold--100, #d4a96f);
+}
+@media (width > 767px) {
+	.timeline-item:before {
+		content: "";
+		display: block;
+		position: absolute;
+		/* left: calc(-1 * var(--timeline--dot-size) / 2); */
+		left: 0;
+		top: calc(-1 * var(--timeline--dot-size) / 2);
+		width: var(--timeline--dot-size);
+		height: var(--timeline--dot-size);
+		border-radius: 100%;
+		background-color: var(--_palette---gold--100, #d4a96f);
+	}
+}

@@ -1,0 +1,154 @@
+.img-carousel {
+  --img-carousel-gap: 1rem;
+  --img-carousel-inset: 0px;
+  --img-carousel-peek: 0px;
+  --img-carousel-count: 5;
+  --img-carousel-gaps: 4;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  visibility: visible;
+}
+
+/* Keep the images aligned with the heading and let the track span the viewport. */
+.about-hero_media > .img-carousel {
+  --img-carousel-inset: var(--container--offset);
+}
+@media (max-width: 991px) {
+  .img-carousel {
+    --img-carousel-count: 3.5;
+    --img-carousel-gaps: 3;
+    --img-carousel-peek: var(--img-carousel-inset);
+  }
+}
+@media (max-width: 767px) {
+  .img-carousel { --img-carousel-count: 2.5; --img-carousel-gaps: 2; --img-carousel-gap: 0.75rem; }
+}
+
+.img-carousel > .img-carousel_track {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(100% + 2 * var(--img-carousel-inset));
+  margin-inline: calc(-1 * var(--img-carousel-inset));
+  padding-inline: var(--img-carousel-inset);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.img-carousel .img-carousel_list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: safe center;
+  gap: var(--img-carousel-gap);
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.img-carousel .img-carousel_slide {
+  flex: 0 0 calc((100% + var(--img-carousel-peek) - var(--img-carousel-gaps) * var(--img-carousel-gap)) / var(--img-carousel-count));
+  min-width: 0;
+  height: auto;
+  margin: 0;
+}
+
+.img-carousel .img-carousel_slide:not(:has(.img-carousel_img:is([src]:not([src=""]), [srcset]:not([srcset=""])))) {
+  display: none;
+}
+
+.img-carousel .img-carousel_img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.img-carousel[data-carousel-active] > .img-carousel_track {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+
+.img-carousel[data-carousel-active] .img-carousel_list {
+  justify-content: flex-start;
+  gap: 0; /* Splide measures the margin it applies between visible slides. */
+}
+.img-carousel[data-carousel-active] > .img-carousel_track:active { cursor: grabbing; }
+
+.img-carousel_controls {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.img-carousel_controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--_palette---navy--100, #071c59) 11px, transparent 12px);
+  color: var(--_palette---cream--100, #ece6da);
+  cursor: pointer;
+  pointer-events: auto;
+  font: 600 18px/1 system-ui, sans-serif;
+}
+
+.img-carousel_toggle { order: 1; }
+.img-carousel_toggle::before {
+  content: "";
+  box-sizing: border-box;
+  width: 7px;
+  height: 9px;
+  border-inline: 2px solid currentColor;
+}
+.img-carousel_toggle[data-paused]::before {
+  width: 0;
+  height: 0;
+  border: 0;
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid currentColor;
+}
+/* Keep the arrows in the tab order and out of the swipe area. */
+.img-carousel_controls button:not(.img-carousel_toggle) {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.img-carousel_controls:has(:focus-visible) button {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+  background: var(--_palette---navy--100, #071c59);
+}
+.img-carousel_controls button:focus-visible,
+.img-carousel_track:focus-visible {
+  outline: 2px solid var(--_palette---navy--100, #071c59);
+  outline-offset: -4px;
+}
+.img-carousel_controls button:focus-visible {
+  outline-color: var(--_palette---cream--100, #ece6da);
+}
+@media (forced-colors: active) {
+  .img-carousel_controls button {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+}
+
+.img-carousel .splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

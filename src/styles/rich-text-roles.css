@@ -1,0 +1,78 @@
+/* Shared Webflow text classes supply the font on paragraphs, divs and Rich Text.
+   Webflow supplies w-richtext on rich text elements. */
+.w-richtext:is(.text-label, .text-caption, .text-body-lg, .text-body-md,
+    .text-body-sm, .text-body-xs, .text-lead, .text-tab, .text-accordion,
+    .text-eyebrow, .text-eyebrow-sm, .text-stat, .text-rich-text) {
+  --rt-block-gap: .5lh;
+  overflow-wrap: anywhere;
+
+  & > * { margin-block: 0; }
+  & > :not(:last-child) { margin-block-end: var(--rt-block-gap); }
+  :where(&) :is(ul, ol) { padding-inline-start: 1.4em; }
+  & :is(ul, ol) { overflow: visible; }
+  :where(&) ol { list-style-type: decimal; }
+  :where(&) ul { list-style-type: disc; }
+  :where(&) :is(ul, ol) ul { list-style-type: circle; }
+  :where(&) li + li { margin-block-start: .25em; }
+  & :where(blockquote, a[href]:not([class])) { font: inherit; }
+
+  &:not(.text-rich-text) > :is(h1, h2, h3, h4, h5, h6) {
+    font: inherit;
+    font-weight: 500;
+  }
+  &.u-headings-2xs:not(.text-rich-text) > :is(h1, h2, h3, h4) {
+    font: 500 var(--_type---title--2xs) / 1.2 var(--_type---ff--title);
+  }
+}
+
+@media (width <= 479px) {
+  .timeline-item_body > .text-label { font-weight: 400; }
+  .timeline-item_body > .text-caption { font-size: var(--_type---body--sm); }
+}
+
+.w-richtext.text-rich-text {
+  --rt-block-gap: .75lh;
+  --_rich-text---body--fs: 1.125rem;
+  --_rich-text---body--ff: var(--_type---ff--body);
+  --_rich-text---body--fw: 400;
+  --_rich-text---body--lh: 1.4;
+  --_rich-text---body--ls: 0;
+  --_rich-text---heading--ff: var(--_type---ff--title);
+  --_rich-text---h1--fs: var(--_type---title--lg);
+  --_rich-text---h2--fs: var(--_type---title--sm);
+  --_rich-text---h3--fs: var(--_type---title--xs);
+  --_rich-text---h4--fs: var(--_type---title--2xs);
+  --_rich-text---h5--fs: var(--_rich-text---body--fs);
+  --_rich-text---h6--fs: var(--_type---body--md);
+  --rt-caption-size: .875rem;
+  font: 400 var(--_rich-text---body--fs) / 1.4 var(--_type---ff--body);
+
+  &.is-large {
+    --_rich-text---body--fs: 1.25rem;
+    --_rich-text---h1--fs: var(--_type---title--xl);
+    --_rich-text---h2--fs: var(--_type---title--lg);
+    --_rich-text---h3--fs: var(--_type---title--sm);
+    --_rich-text---h4--fs: var(--_type---title--xs);
+    --_rich-text---h5--fs: var(--_type---title--2xs);
+    --_rich-text---h6--fs: var(--_type---body--lg);
+    --rt-caption-size: 1rem;
+  }
+  @media (width <= 479px) {
+    & { --_rich-text---body--fs: 1rem; }
+    &.is-large { --_rich-text---body--fs: 1.125rem; }
+  }
+  & > :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--_type---ff--title);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  & > * + :is(h1, h2, h3, h4, h5, h6) { margin-block-start: 1.2em; }
+  & > :is(h1, h2, h3, h4, h5, h6):not(:last-child) { margin-block-end: .4em; }
+  & > h1 { font-size: var(--_rich-text---h1--fs); }
+  & > h2 { font-size: var(--_rich-text---h2--fs); }
+  & > h3 { font-size: var(--_rich-text---h3--fs); }
+  & > h4 { font-size: var(--_rich-text---h4--fs); }
+  & > h5 { font-size: var(--_rich-text---h5--fs); }
+  & > h6 { font-size: var(--_rich-text---h6--fs); }
+  & figcaption { font: 400 var(--rt-caption-size) / 1.2 var(--_type---ff--body); }
+}

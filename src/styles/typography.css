@@ -1,15 +1,16 @@
-  [class^='title-'] {
-    font-family: var(--_type---ff--title);
-    font-weight: 500;
-  }
+[class^="title-"] {
+	font-family: var(--_type---ff--title);
+	font-weight: 500;
+}
 
-  /* all title and text styles inherit color correctly from theme set on ancestor */
-  /* have an override class to prevent this as well if we want to inherit from parent instead */
-  :is([class^='text-'], [class*=' text-'], [class^='title-'], [class*=' title-']):not(.u-text-color-override) {
-    color: var(--_theme---section--text);
-  }
+/* all title and text styles inherit color correctly from theme set on ancestor */
+/* have an override class to prevent this as well if we want to inherit from parent instead */
+:is([class^="text-"], [class*=" text-"], [class^="title-"], [class*=" title-"]):not(
+	.u-text-color-override
+) {
+	color: var(--_theme---section--text);
+}
 
-  /* Default measure for the Title nested in Section heading. */
-  :where(.section-heading > .title) > .title_text {
-    max-width: 40rem;
-  }
+:where(.section-header > .title) > .title_text {
+	max-width: 40rem;
+}

@@ -6,7 +6,7 @@
     "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
   },
   "scripts": {
-    "build": "esbuild bundle=src/index.js styles=src/styles/index.css --bundle --format=esm --minify --outdir=dist --log-override:css-syntax-error=error",
+    "build": "esbuild bundle=src/index.js image-carousel-runtime=src/modules/image-carousel-runtime.js styles=src/styles/index.css --bundle --format=esm --minify --outdir=dist --log-override:css-syntax-error=error",
     "build:css": "esbuild src/styles/index.css --bundle --minify --outfile=dist/styles.css --log-override:css-syntax-error=error",
     "dev": "node dev.mjs",
     "tag": "node tag.mjs",
@@ -20,6 +20,8 @@
     "vitest": "^4.1.10"
   },
   "dependencies": {
+    "@splidejs/splide": "4.1.4",
+    "@splidejs/splide-extension-auto-scroll": "0.5.3",
     "gsap": "^3.15.0"
   }
 }

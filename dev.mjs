@@ -4,13 +4,15 @@ import { createServer } from "node:http";
 
 const port = Number.parseInt(process.env.PORT || "5500", 10);
 const stylesheetFile = ".tmp/styles.css";
-const script = await context({
-  entryPoints: ["src/index.js"],
+const scriptBuild = (entry) => context({
+  entryPoints: [entry],
   bundle: true,
   format: "esm",
   sourcemap: "inline",
   write: false,
 });
+const script = await scriptBuild("src/index.js");
+const carousel = await scriptBuild("src/modules/image-carousel-runtime.js");
 const stylesheet = await context({
   entryPoints: ["src/styles/index.css"],
   bundle: true,
@@ -23,6 +25,7 @@ await stylesheet.watch();
 
 const routes = new Map([
   ["/bundle.js", { build: script, contentType: "application/javascript" }],
+  ["/image-carousel-runtime.js", { build: carousel, contentType: "application/javascript" }],
   ["/styles.css", { build: stylesheet, file: stylesheetFile, contentType: "text/css; charset=utf-8" }],
   ["/styles.css.map", { build: stylesheet, file: `${stylesheetFile}.map`, contentType: "application/json" }],
 ]);

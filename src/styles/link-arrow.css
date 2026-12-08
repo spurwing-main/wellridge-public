@@ -1,0 +1,33 @@
+.link-arrow {
+	display: inline-flex;
+	align-items: center;
+	column-gap: 0.625em;
+	color: inherit;
+	text-decoration-line: underline;
+	text-decoration-thickness: 0.0625em;
+	text-underline-offset: 0.15em;
+}
+
+.link-arrow::after {
+	content: "";
+	flex: none;
+	inline-size: 0.75em;
+	block-size: 0.625em;
+	background-color: currentColor;
+	mask: url("https://cdn.prod.website-files.com/6afec724b3df3502c6a64c49/6b09afc31aa696d5e788453e_wellridge-button-arrow.svg")
+		center / contain no-repeat;
+	opacity: 0.8;
+	transition: opacity 150ms ease, transform 150ms ease;
+}
+
+@media (hover: hover) {
+	.link-arrow:hover::after {
+		opacity: 1;
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.link-arrow:hover::after {
+		transform: translateX(0.15em);
+	}
+}

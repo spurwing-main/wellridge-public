@@ -37,11 +37,19 @@ if (!git("branch", "-r", "--contains", sha, "--list", "origin/*")) {
   refuse(`${sha} is not on origin. Push it, then run git fetch.`);
 }
 
-let committed;
-try {
-  committed = execFileSync("git", ["show", `${sha}:${artifact}`], { stdio: ["ignore", "pipe", "ignore"] });
-} catch {
-  refuse(`${artifact} is missing at ${sha}.`);
+function committedFile(file) {
+  try {
+    return execFileSync("git", ["show", `${sha}:${file}`], { stdio: ["ignore", "pipe", "ignore"] });
+  } catch {
+    refuse(`${file} is missing at ${sha}.`);
+  }
+}
+
+const files = new Map([[artifact, committedFile(artifact)]]);
+// Older release and rollback tags can still refer to a single-file bundle.
+const carousel = "image-carousel-runtime.js";
+if (!isCss && files.get(artifact).includes(carousel)) {
+  files.set(`dist/${carousel}`, committedFile(`dist/${carousel}`));
 }
 
 // Only HEAD is built: node_modules matches its lockfile. An earlier commit is a
@@ -54,8 +62,11 @@ if (sha === git("rev-parse", "HEAD")) {
     execFileSync("tar", ["-xf", join(dir, "commit.tar"), "-C", dir]);
     symlinkSync(resolve("node_modules"), join(dir, "node_modules"));
     execFileSync("npm", ["run", "build", "--silent", "--", "--log-level=warning"], { cwd: dir, stdio: ["ignore", "ignore", "inherit"] });
-    if (!readFileSync(join(dir, artifact)).equals(committed)) {
-      problem = `${artifact} at ${sha} is not built from that commit. Run npm run build and commit.`;
+    for (const [file, committed] of files) {
+      if (!readFileSync(join(dir, file)).equals(committed)) {
+        problem = `${file} at ${sha} is not built from that commit. Run npm run build and commit.`;
+        break;
+      }
     }
   } catch {
     problem = `The build of ${sha} failed.`;

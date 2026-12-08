@@ -1,0 +1,9 @@
+/* The About portrait frame owns the crop even when its source image is square. */
+[data-wf--founder-feature--variant="alternate"] .founder-feature_portrait .image-pair,
+[data-wf--founder-feature--variant="alternate"] .founder-feature_portrait img {
+  block-size: 100%;
+}
+
+[data-wf--founder-feature--variant="alternate"] .founder-feature_portrait img {
+  object-fit: cover;
+}

@@ -1,0 +1,230 @@
+.service-cards > .container {
+	--container--padding-inline: clamp(1.25rem, 1.6vw, 1.5rem);
+	--container--max-inner-w: 91.5rem;
+	--container--max-outer-w: calc(var(--container--max-inner-w) + 2 * var(--container--padding-inline));
+}
+
+.service-cards_list {
+	display: grid;
+	gap: clamp(1.25rem, 2vw, 1.875rem);
+}
+
+.service-card {
+	--card-inset: clamp(1.5rem, 2.65vw, 2.5rem);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, min(50%, 37.5rem));
+	grid-template-rows: auto 1fr;
+	column-gap: clamp(1.5rem, 4vw, 4rem);
+	min-block-size: 50rem;
+	padding: var(--card-inset);
+	border-radius: 0.75rem;
+	overflow: clip;
+	isolation: isolate;
+}
+
+.service-card_media {
+	grid-area: 1 / 1 / -1 / -1;
+	margin: calc(-1 * var(--card-inset));
+	z-index: -1;
+}
+
+.service-card_media::after,
+.service-card_header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.service-card_media::after {
+	background: linear-gradient(90deg, rgb(7 28 89 / 55%), rgb(7 28 89 / 10%) 55%, transparent);
+}
+
+.service-card img.u-cover {
+	object-fit: cover;
+}
+
+.service-card_header {
+	grid-area: 1 / 1;
+	align-self: start;
+	margin: 1rem 0 0 1rem;
+}
+
+.service-card_header > img,
+.service-card_header::before {
+	display: none;
+}
+
+.service-card_header-content {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.service-card_proof {
+	grid-area: 2 / 1;
+	align-self: end;
+	justify-self: start;
+	margin: 1rem;
+	max-inline-size: min(14.3125rem, calc(100% - 2rem));
+}
+
+.service-card_proof:has(.result-card) {
+	max-inline-size: min(20.4375rem, calc(100% - 2rem));
+}
+
+.service-card_panel {
+	grid-area: 1 / 2 / -1;
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	align-items: center;
+	gap: clamp(1.5rem, 2vw, 2rem);
+	padding: clamp(1.5rem, 2.91vw, 2.75rem);
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.service-card_panel-body,
+.service-card_panel-group {
+	min-inline-size: 0;
+}
+
+.service-card_panel-body .w-richtext a:not([class]) {
+	text-decoration: underline;
+	text-decoration-thickness: 0.0625em;
+	text-underline-offset: 0.15em;
+}
+
+.service-card_panel-footer > .actions {
+	gap: 0.75rem 1rem;
+}
+
+html:not(.wf-design-mode) .service-card_panel-footer:not(:has(.actions > *)) {
+	display: none;
+}
+
+html:not(.wf-design-mode) .service-card_panel:not(:has(.actions > *)) {
+	grid-template-rows: auto 1fr;
+}
+
+/* Size the columns from the available list width. Only top-level bullets
+   receive dividers, so the same Rich Text field can still hold normal prose. */
+:is(ul.u-list-dividers, .u-list-dividers > ul) {
+	--column-gap: 1.25rem;
+	--divider-color: color-mix(in srgb, var(--_color---navy--100) 25%, transparent);
+	--column-width: max(14rem, calc((100% - var(--column-gap)) / 2));
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-width)), 1fr));
+	column-gap: var(--column-gap);
+	align-items: start;
+	padding-inline-start: 0;
+	list-style: disc outside;
+}
+
+:is(ul.u-list-dividers, .u-list-dividers > ul) > li {
+	min-inline-size: 0;
+	margin: 0;
+	padding-block: 0.625rem;
+	border-block-start: 1px solid var(--divider-color);
+	overflow-wrap: anywhere;
+}
+
+:is(ul.u-list-dividers, .u-list-dividers > ul) > li::marker {
+	color: transparent;
+	font-size: 0;
+}
+
+@media (max-width: 767px) {
+	.service-card {
+		--card-padding-inline: 1.25rem;
+		display: flex;
+		flex-direction: column;
+		min-block-size: 0;
+		padding: 0;
+	}
+
+	.service-card_media,
+	.service-card_proof {
+		display: none;
+	}
+
+	.service-card_header {
+		display: flex;
+		align-items: end;
+		align-self: stretch;
+		min-block-size: 18.75rem;
+		margin: 0;
+		padding: 1.25rem var(--card-padding-inline);
+	}
+
+	.service-card_header > img,
+	.service-card_header::before {
+		display: block;
+	}
+
+	.service-card_header::before {
+		z-index: 1;
+		background: linear-gradient(180deg, transparent 45%, rgb(7 28 89 / 75%));
+	}
+
+	.service-card_header-content {
+		z-index: 2;
+		gap: 0.5rem;
+	}
+
+	.service-card_header-content > h2 {
+		font-size: var(--_type---title--lg);
+		line-height: 1.1;
+	}
+
+	.service-card_panel-header > h3 {
+		font-size: var(--_type---title--md);
+		line-height: 1.15;
+	}
+
+	.service-card_header-content > .text-label,
+	.service-card_panel-group > h4 {
+		font-size: 1rem;
+		line-height: 1.3;
+	}
+
+	.service-card_panel-body {
+		row-gap: 1.25rem;
+	}
+
+	.service-card_panel-group > .text-body-sm {
+		font-size: 0.875rem;
+	}
+
+	.service-card_panel {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 1.25rem;
+		padding: 1.5rem var(--card-padding-inline);
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.service-card_panel-footer > .actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.service-card_panel-footer .button {
+		min-block-size: 3.125rem;
+		font-size: 1rem;
+	}
+
+	:is(ul.u-list-dividers, .u-list-dividers > ul) {
+		--divider-color: var(--_color---navy--100);
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:is(ul.u-list-dividers, .u-list-dividers > ul) > li:last-child {
+		border-block-end: 1px solid var(--divider-color);
+	}
+
+	:is(ul.u-list-dividers, .u-list-dividers > ul) > li {
+		padding-block: 0.5625rem;
+	}
+}

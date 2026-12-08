@@ -10,6 +10,29 @@ function getGroup(item) {
   return parentItem && group?.contains(parentItem) ? null : group;
 }
 
+function getItemParts(item) {
+  const summary = item.firstElementChild;
+  const panel = item.querySelector(':scope > [data-accordion="content"]');
+  if (summary?.matches('summary[data-accordion="trigger"]') && panel) return { summary, panel };
+}
+
+function getInitialOpen(item, firstItems) {
+  const group = getGroup(item);
+  const firstOpen = group?.getAttribute("data-accordion-first-open")?.trim().toLowerCase();
+  if (firstOpen === "false") return false;
+  if (firstOpen === "true") {
+    if (!firstItems.has(group)) {
+      const first = [...group.querySelectorAll(itemSelector)].find(
+        (candidate) => !candidate.getAttribute("name") && getGroup(candidate) === group && getItemParts(candidate),
+      );
+      firstItems.set(group, first);
+    }
+    return firstItems.get(group) === item;
+  }
+  // FAQ answers are authored open so they are visible in Webflow's editing canvas.
+  return !item.matches(".faq-item > details") && item.open;
+}
+
 function settle(record, open) {
   const { item, panel, icon, animations, preference, onMotionChange } = record;
   record.open = open;
@@ -76,20 +99,25 @@ function closePeers(record, animate) {
 }
 
 export function initAccordions(root = document) {
+  const doc = root.ownerDocument ?? root;
+  if (doc.documentElement?.classList.contains("wf-design-mode")) return;
+
   const preference = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const firstItems = new Map();
   const items = [...root.querySelectorAll(itemSelector)];
   if (root.matches?.(itemSelector)) items.unshift(root);
 
   for (const item of items) {
     // A native name group closes peers immediately. Leave that mode to HTML.
     if (installed.has(item) || item.getAttribute("name")) continue;
-    const summary = item.firstElementChild;
-    const panel = item.querySelector(':scope > [data-accordion="content"]');
-    if (!summary?.matches('summary[data-accordion="trigger"]') || !panel) continue;
+    const parts = getItemParts(item);
+    if (!parts) continue;
+    const { summary, panel } = parts;
     const icon = summary.querySelector('[data-accordion="icon"]');
+    const open = getInitialOpen(item, firstItems);
     const record = {
       item, summary, panel, icon, preference,
-      open: item.open,
+      open,
       authoredInert: panel.hasAttribute("inert"),
       animations: [],
       onMotionChange: () => {
@@ -97,7 +125,7 @@ export function initAccordions(root = document) {
       },
     };
     installed.set(item, record);
-    settle(record, item.open);
+    setOpen(record, open, false);
 
     summary.addEventListener("click", (event) => {
       if (event.defaultPrevented || !event.cancelable) return;

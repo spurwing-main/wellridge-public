@@ -1,0 +1,23 @@
+.company-info-row_text > p {
+	color: inherit;
+	font: inherit;
+}
+
+.company-info-row_text > :first-child {
+	margin-block-start: 0;
+}
+
+.company-info-row_text > :last-child {
+	margin-block-end: 0;
+}
+
+@media (max-width: 479px) {
+	.company-information > .container {
+		padding-inline: var(--_sizes---20);
+	}
+
+	.company-information_contact-action .button {
+		width: 100%;
+		min-height: 3.0625rem;
+	}
+}

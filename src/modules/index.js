@@ -1,13 +1,17 @@
 import { initAccordions } from "./accordions.js";
 import { initFooterReveal } from "./footer-reveal.js";
 import { initHomeHero } from "./home-hero.js";
+import { initImageCarousels } from "./image-carousel.js";
 import { initNavScroll } from "./nav-scroll.js";
+import { initServicesComparison } from "./services-comparison.js";
 import { initTextReveal } from "./text-reveal.js";
 
 export const modules = [
   { name: "homeHero", init: initHomeHero },
+  { name: "imageCarousels", init: initImageCarousels },
   { name: "navScroll", init: initNavScroll },
   { name: "accordions", init: initAccordions },
   { name: "footerReveal", init: initFooterReveal },
+  { name: "servicesComparison", init: initServicesComparison },
   { name: "textReveal", init: initTextReveal },
 ];

@@ -1,62 +1,62 @@
 .services-overview {
-  background-color: var(--_theme---section--bg, #ece6da);
-  color: var(--_theme---section--text, #071c59);
+	background-color: var(--_theme---section--bg, #ece6da);
+	color: var(--_theme---section--text, #071c59);
 }
 .services-overview .services-overview_items > :only-child:not(.service-overview-item) {
-  display: flex;
-  flex-direction: column;
-  row-gap: inherit;
+	display: flex;
+	flex-direction: column;
+	row-gap: inherit;
 }
 .services-overview .service-overview-item_heading .w-richtext > * {
-  margin-block: 0;
-  font: inherit;
-  color: inherit;
-  letter-spacing: inherit;
-  overflow-wrap: anywhere;
+	margin-block: 0;
+	font: inherit;
+	color: inherit;
+	letter-spacing: inherit;
+	overflow-wrap: anywhere;
 }
 .services-overview .service-overview-item_media img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 333 / 223;
-  object-fit: cover;
-  border-radius: 0.75rem;
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 333 / 223;
+	object-fit: cover;
+	border-radius: 0.75rem;
 }
 .services-overview .service-overview-item_body {
-  overflow-wrap: anywhere;
+	overflow-wrap: anywhere;
 }
 .services-overview .service-overview-item_body > .w-richtext {
-  color: color-mix(in srgb, var(--_theme---section--text, #071c59) 75%, transparent);
+	color: color-mix(in srgb, var(--_theme---section--text, #071c59) 75%, transparent);
 }
 .services-overview .service-overview-item_body p:last-child,
 .services-overview .service-overview-item_offers .w-richtext > :last-child {
-  margin-bottom: 0;
+	margin-bottom: 0;
 }
 .services-overview .service-overview-item_offers .w-richtext > ul {
-  list-style-type: none;
-  margin: 0;
-  padding-inline-start: 0;
+	list-style-type: none;
+	margin: 0;
+	padding-inline-start: 0;
 }
 .services-overview .service-overview-item_offers .w-richtext > ul > li {
-  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
-  margin: 0;
-  padding-block: 0.3125rem;
-  overflow-wrap: anywhere;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+	margin: 0;
+	padding-block: 0.3125rem;
+	overflow-wrap: anywhere;
 }
 .services-overview .service-overview-item_offers li > p:last-child {
-  margin-bottom: 0;
+	margin-bottom: 0;
 }
 .services-overview .services-overview_header {
-  flex-wrap: wrap;
+	flex-wrap: wrap;
 }
-.services-overview .services-overview_header > .section-heading {
-  flex: 1 1 auto;
-  inline-size: auto;
-  min-inline-size: 0;
-  max-inline-size: 100%;
+.services-overview .services-overview_header > :is(.section-header, .section-header) {
+	flex: 1 1 auto;
+	inline-size: auto;
+	min-inline-size: 0;
+	max-inline-size: 100%;
 }
 .services-overview .services-overview_header > .button_wrap,
 .services-overview .services-overview_header > .button_wrap > .button {
-  flex: 0 0 auto;
-  max-inline-size: 100%;
+	flex: 0 0 auto;
+	max-inline-size: 100%;
 }

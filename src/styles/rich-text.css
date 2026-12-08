@@ -121,16 +121,13 @@
     margin-bottom: var(--_rich-text---hr--margin-bottom);
   }
 
-  /* Links in rich text. A link with a class (a button) keeps its own look. */
-  :is(.text-rich-text, .paragraph_text) a:not([class]) {
+  /* Rich Text and Paragraph share inline link styling. Classed links own their styles. */
+  :is(.w-richtext, .text-rich-text, .paragraph_text) a:not([class]) {
     color: inherit;
     text-decoration-line: underline;
     text-decoration-thickness: 0.0625em;
     text-underline-offset: 0.15em;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    :is(.text-rich-text, .paragraph_text) a:not([class]):hover {
-      text-decoration-line: none;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover { text-decoration-line: none; }
     }
   }
