@@ -1,9 +1,29 @@
-  /* Designer only. Script-only Embeds: no 75px box and note, so nothing below them moves. */
-  html.wf-design-mode .w-embed.w-script {
-    min-height: 0;
-    margin-bottom: 0;
-    background-image: none;
-  }
-  html.wf-design-mode .w-embed.w-script::before {
-    content: none;
-  }
+/* Designer only. Script-only Embeds: no 75px box and note, so nothing below them moves. */
+html.wf-design-mode .w-embed.w-script {
+	min-height: 0;
+	margin-bottom: 0;
+	background-image: none;
+}
+html.wf-design-mode .w-embed.w-script::before {
+	content: none;
+}
+
+html.wf-design-mode:not(.wf-preview-mode)
+	.hubspot-meetings:not(
+		[hidden],
+		.w-condition-invisible,
+		[data-photo="true" i] *,
+		:has(.meetings-iframe-container iframe)
+	)::before {
+	content: "HubSpot meeting scheduler";
+	display: grid;
+	place-items: center;
+	min-block-size: 24rem;
+	padding: 1rem;
+	box-sizing: border-box;
+	border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+	border-radius: 0.75rem;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	text-align: center;
+	pointer-events: none;
+}

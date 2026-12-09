@@ -3,14 +3,68 @@
   order: -1;
 }
 
+/* Base has a square photo. Navy and Cards set responsive crops on the media
+   frame in Webflow; the inner clipping wrapper must use the same ratio. */
+._5050_media > ._5050_photo {
+  align-self: start;
+  inline-size: 100%;
+}
+
+:where([data-wf--5050--variant="navy"], [data-wf--5050--variant="cards"]) ._5050_media > ._5050_photo {
+  aspect-ratio: inherit;
+}
+
+/* Media = false selects HubSpot. Its iframe controls the row's height. */
+._5050[data-photo="false" i] > .container > ._5050_layout > ._5050_media {
+  min-inline-size: 0;
+  align-self: start;
+  aspect-ratio: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+._5050_media > .hubspot-meetings,
+._5050_media > .hubspot-meetings > .hubspot-meetings_embed {
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+._5050_media > .hubspot-meetings > .hubspot-meetings_embed {
+  overflow-x: auto;
+}
+
+.meetings-iframe-container iframe {
+  display: block;
+}
+
+/* Below the provider minimum, keep its controls reachable in the widget.
+   This also covers a narrow desktop window with a classic scrollbar. */
+@container (max-width: 311.99px) {
+  .meetings-iframe-container {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  ._5050[data-photo="false" i] > .container > ._5050_layout > ._5050_media {
+    /* Override Webflow's ID-based, photo-first mobile grid order. */
+    order: 0 !important;
+  }
+
+  /* Keep the provider's 312px minimum inside both viewport edges. */
+  ._5050[data-photo="false" i] > .container,
+  #schedule-a-call > .container:has(.meetings-iframe-container) {
+    padding-inline: min(var(--container--padding-inline), max(0px, (100% - 312px) / 2));
+  }
+}
+
 /* The Navy variant supplies the native dark theme. Its nested components
    keep their own bindings and take these presentation values in this section. */
 ._5050[data-wf--5050--variant="navy"] ._5050_content > .section-header .title_text {
   font-size: var(--_type---title--lg);
 }
 
-._5050[data-wf--5050--variant="navy"] ._5050_content > .text-rich-text > p {
-  color: var(--_color---cream--080);
+[data-wf--5050--variant="navy"] ._5050_content > .text-rich-text > p {
+  color: var(--_theme---section--text-pale);
   margin-block: 0;
 }
 
@@ -20,13 +74,38 @@
   --_button---text--label: var(--_color---cream--100);
 }
 
+/* A 5050 slot accepts components directly. Its first item sets the spacing
+   for the group. Numbering starts again in each slot that contains steps. */
+._5050_items:has(> .numbered-step) {
+  counter-reset: numbered-step;
+}
+
+._5050_items:has(> .numbered-step:first-child) {
+  --5050-item-gap: var(--_sizes---36);
+}
+
+._5050_items > .numbered-step {
+  counter-increment: numbered-step;
+}
+
+/* Keep the previously published ordered-list markup working during cutover. */
+.numbered-steps {
+  --5050-item-gap: var(--_sizes---36);
+}
+
 .numbered-steps > .numbered-step::marker {
   content: "";
 }
 
 .numbered-steps > .numbered-step::before {
-  /* The list already conveys its position to assistive technology. */
   content: counter(list-item) / "";
+}
+
+._5050_items > .numbered-step::before {
+  content: counter(numbered-step);
+}
+
+:is(.numbered-steps, ._5050_items) > .numbered-step::before {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
@@ -44,11 +123,11 @@
   line-height: 1;
 }
 
-.numbered-steps > .numbered-step:not(:last-child)::after {
+:is(.numbered-steps, ._5050_items) > .numbered-step:has(+ .numbered-step)::after {
   content: "";
   position: absolute;
   inset-block-start: var(--_sizes---40);
-  inset-block-end: calc(-1 * var(--_sizes---36));
+  inset-block-end: calc(-1 * var(--5050-item-gap, 0.75rem));
   inset-inline-start: calc(var(--_sizes---20) - 0.5px);
   border-inline-start: 1px solid var(--_color---gold--100);
   pointer-events: none;
@@ -63,17 +142,17 @@
 .numbered-step_body > :last-child { margin-block-end: 0; }
 
 @media (max-width: 767px) {
-  ._5050[data-wf--5050--variant="navy"] ._5050_content > .text-rich-text > p {
-    color: var(--_color---cream--100);
+  ._5050_items:has(> .numbered-step:first-child) {
+    --5050-item-gap: var(--_sizes---20);
   }
 
-  .numbered-steps > .numbered-step::before {
+  :is(.numbered-steps, ._5050_items) > .numbered-step::before {
     inline-size: var(--_sizes---32);
     block-size: var(--_sizes---32);
     font-size: 0.875rem;
   }
 
-  .numbered-steps > .numbered-step:not(:last-child)::after { content: none; }
+  :is(.numbered-steps, ._5050_items) > .numbered-step:has(+ .numbered-step)::after { content: none; }
 }
 
 @media (max-width: 479px) {

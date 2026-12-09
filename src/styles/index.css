@@ -8,6 +8,7 @@
 @import "./fluid-root.css";
 @import "./designer.css";
 @import "./home-hero.css";
+@import "./hero-cover.css";
 @import "./closing-cta.css";
 @import "./nav-scroll.css";
 @import "./footer.css";
@@ -22,10 +23,12 @@
 @import "./diagnostic.css";
 @import "./content-pages.css";
 @import "./5050.css";
+@import "./5050-items.css";
 @import "./company-information.css";
 @import "./callouts.css";
 @import "./timeline.css";
 @import "./about-timeline.css";
+@import "./process.css";
 
 @import "./featured-case-studies.css";
 @import "./case-study-card.css";
