@@ -63,8 +63,9 @@ function mount(section, body, panels, rows) {
       // Scrolling up can reveal the fixed Nav even when it was hidden at activation.
       const nav = doc.querySelector(".header [data-wellridge-nav]");
       const navHeight = nav?.getBoundingClientRect().height ?? 0;
+      const switchClearance = parseFloat(view.getComputedStyle(list).scrollMarginBlockStart) || 0;
       const gap = parseFloat(view.getComputedStyle(body).marginBlockStart) || 0;
-      const targetTop = navHeight + list.getBoundingClientRect().height + gap;
+      const targetTop = navHeight + switchClearance + list.getBoundingClientRect().height + gap;
       const delta = rows[selected].getBoundingClientRect().top - targetTop;
       if (delta < 0) view.scrollBy({ top: delta, behavior: "instant" });
     }

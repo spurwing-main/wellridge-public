@@ -1,0 +1,73 @@
+/* Each panel uses the same column count, including its last row. */
+[data-tabbed-cards] {
+  --compact-columns: 3;
+  --compact-gap: var(--_sizes---24, 1.5rem);
+}
+
+@container compact-panel (width < 63rem) {
+  .compact-image-cards_row {
+    display: grid;
+    grid-template-columns: minmax(0, min(100%, 48rem));
+  }
+
+  .compact-image-cards_row .compact-image-card {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@container compact-panel (40rem <= width < 63rem) {
+  .compact-image-cards_row {
+    grid-auto-rows: 1fr;
+  }
+}
+
+@container compact-panel (width >= 63rem) {
+  .compact-image-cards_row .compact-image-card {
+    flex: 0 0 calc((100% + var(--compact-gap)) / var(--compact-columns) - var(--compact-gap));
+    max-width: none;
+  }
+}
+
+/* Choose four tracks only when a group needs them and four 20rem cards fit. */
+@container compact-panel (width >= 84.5rem) {
+  [data-tabbed-cards]:has(.compact-image-card:nth-child(4 of .compact-image-card)) .compact-image-cards_row {
+    --compact-columns: 4;
+  }
+}
+
+@container compact-card (width >= 40rem) {
+  .compact-image-card_image {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 36%;
+    height: 100%;
+    max-height: none;
+  }
+
+  .compact-image-card_copy {
+    width: 64%;
+    margin-inline-start: auto;
+    flex: 1;
+    justify-content: center;
+    /* The shared minimum fits the authored copy. Grid rows can grow for longer edits. */
+    min-height: max(27cqi, var(--compact-side-min, 17.625rem));
+  }
+
+  .compact-image-card_image:is([src*="services-card-expand"], [src*="legacy-case-nextorage-04"]) {
+    object-position: 20% 50%;
+  }
+}
+
+@media (max-width: 767px) {
+  .compact-image-card {
+    --compact-side-min: 15.75rem;
+  }
+}
+
+/* At the narrow end of the side layout, the longest paragraph needs another line. */
+@container compact-card (40rem <= width < 41rem) {
+  .compact-image-card_copy {
+    min-height: calc(var(--compact-side-min, 17.625rem) + 1.5rem);
+  }
+}

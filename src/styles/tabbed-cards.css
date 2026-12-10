@@ -67,6 +67,8 @@
 
 @media (max-width: 767px) {
   .tabbed-cards_group {
+    --tab-sticky-gap: var(--_sizes---12, 0.75rem);
+    --tab-sticky-top: var(--tab-sticky-gap);
     display: flex;
     flex-direction: column;
   }
@@ -80,16 +82,17 @@
   }
 
   html:has(.header [data-wellridge-nav]) .tabbed-cards_group {
-    --tab-sticky-top: var(--nav--height);
+    --tab-sticky-top: calc(var(--nav--height) + var(--tab-sticky-gap));
   }
 
   html:has(.header [data-nav-scroll="hidden"]:not(:focus-within, [data-menu-open="true"])) .tabbed-cards_group {
-    --tab-sticky-top: 0px;
+    --tab-sticky-top: var(--tab-sticky-gap);
   }
 
   .tabbed-cards_group .tabbed-cards_switch {
     position: sticky;
-    top: var(--tab-sticky-top, 0px);
+    top: var(--tab-sticky-top);
+    scroll-margin-block-start: var(--tab-sticky-gap);
     z-index: 2;
     align-self: flex-start;
     margin-block-start: 1.25rem;

@@ -57,18 +57,13 @@ Use the Webflow Style panel for native styles. Maintain custom CSS in
 Code embeds. Import shared styles once, including the rule set used by both
 Resources lists. Run `npm run build:css` after changing CSS.
 
-For local CSS testing in Webflow Designer, run `npm run dev` and point the
-stylesheet link in **Global Code → Custom stylesheet** at the dev server
-through your HTTPS tunnel to port `5500`, for example
-`https://wellridge.beta.localcan.dev/styles.css`. Reload Designer to pick up
-CSS edits. The dev server writes formatted CSS to `.tmp/styles.css` with a
-separate source map. `dist/styles.css` is the minified release build.
-
-For colleague and client review, build and push the CSS revision, then use
-`npm run tag:css` to replace the dev link with the commit-pinned link in
-Global Code. Publish to staging and confirm the published page loads that
-pin. Restore the dev link in the unpublished draft to continue working.
-Keep the prior pinned link for rollback.
+Keep the commit-pinned stylesheet in **Global Code → Custom stylesheet**.
+For local development, run `npm run dev` and open published staging with
+`?env=local`, or select **Local** in the development panel. The local JS
+bundle loads `styles.css` from the same server and disables the pin once
+the local sheet is ready. If the request fails or takes over three seconds,
+the pin stays active. Reload after editing CSS. Select **Live** in the panel
+to review the pinned version again.
 
 After the CSS revision is on origin, run `npm run tag:css` and verify that the
 pinned URL serves the expected `dist/styles.css`. Use the generated link in one
