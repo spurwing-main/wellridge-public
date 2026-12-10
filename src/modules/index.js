@@ -5,6 +5,7 @@ import { initImageCarousels } from "./image-carousel.js";
 import { initNavScroll } from "./nav-scroll.js";
 import { initSchedulingWidgets } from "./scheduling-widget.js";
 import { initServicesComparison } from "./services-comparison.js";
+import { initTabbedCards } from "./tabbed-cards.js";
 import { initTextReveal } from "./text-reveal.js";
 
 export const modules = [
@@ -15,5 +16,6 @@ export const modules = [
   { name: "accordions", init: initAccordions },
   { name: "footerReveal", init: initFooterReveal },
   { name: "servicesComparison", init: initServicesComparison },
+  { name: "tabbedCards", init: initTabbedCards },
   { name: "textReveal", init: initTextReveal },
 ];

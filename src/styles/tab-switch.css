@@ -1,0 +1,40 @@
+[data-tab-switch] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-tab-switch]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: var(--tab-width);
+  height: var(--tab-height);
+  transform: translate(var(--tab-x), var(--tab-y));
+  border-radius: 0.375rem;
+  background-color: var(--_color---navy--100, #071c59);
+  pointer-events: none;
+}
+
+/* The authored selected background is the fallback until the indicator is ready. */
+[data-tab-switch] > button[role="tab"][aria-selected] {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-tab-switch]::before {
+    transition: transform 240ms ease-in-out, width 240ms ease-in-out, height 240ms ease-in-out;
+  }
+
+  [data-tab-switch] > [role="tab"] {
+    transition: color 120ms step-end;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-tab-switch] > [aria-selected="true"] {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}

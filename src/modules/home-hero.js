@@ -1,3 +1,5 @@
+import { initTabSwitch } from "./tab-switch.js";
+
 const audienceParam = "audience";
 const localeLinks = "a[data-home-hero-locale][href], .w-locales-list a[href]";
 
@@ -198,13 +200,7 @@ function initHero(hero) {
 		return [sharedHeading, ...boxes];
 	}
 
-	function setTabStop(tab) {
-		for (const option of tabs) option.tabIndex = option === tab ? 0 : -1;
-	}
-
-	function select(tab, animate = false) {
-		setTabStop(tab);
-		if (tab === selected?.tab) return;
+	function showPanel(tab, animate) {
 		const previous = selected;
 		selected = entries.find((entry) => entry.tab === tab);
 		const activePanel = selected.panel;
@@ -221,7 +217,6 @@ function initHero(hero) {
 		if (previous?.panel.contains(document.activeElement)) tab.focus({ preventScroll: true });
 		for (const { tab: option, panel, showHeading } of entries) {
 			const active = option === tab;
-			option.setAttribute("aria-selected", String(active));
 			option.classList.toggle("hero-home_tab-selected", active);
 			showHeading?.(active);
 			panel.inert = !active;
@@ -262,33 +257,10 @@ function initHero(hero) {
 		}
 	}
 
-	for (const [index, tab] of tabs.entries()) {
-		tab.addEventListener("click", () => select(tab, true));
-		tab.addEventListener("keydown", (event) => {
-			const indexByKey = {
-				ArrowLeft: (index + tabs.length - 1) % tabs.length,
-				ArrowRight: (index + 1) % tabs.length,
-				Home: 0,
-				End: tabs.length - 1,
-			};
-			if (event.key in indexByKey) {
-				event.preventDefault();
-				const next = tabs[indexByKey[event.key]];
-				setTabStop(next);
-				next.focus();
-			} else if (event.key === "Enter" || event.key === " ") {
-				event.preventDefault();
-				select(tab, true);
-			}
-		});
-	}
-
-	tablist.addEventListener("focusout", (event) => {
-		if (!tablist.contains(event.relatedTarget)) setTabStop(selected.tab);
-	});
 	applyPlacementFallback(hero, view);
 	const initialAudience = chooseOnEntry(document, address);
-	select(tabs.find((tab) => tab.dataset.heroTab === initialAudience));
+	const initialTab = tabs.find((tab) => tab.dataset.heroTab === initialAudience);
+	initTabSwitch(tablist, tabs, initialTab, showPanel);
 	hero.addEventListener("click", (event) => {
 		if (event.target.closest?.('[data-hero-actions] a[href="#"]')) event.preventDefault();
 	});

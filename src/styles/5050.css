@@ -3,15 +3,29 @@
   order: -1;
 }
 
-/* Base has a square photo. Navy and Cards set responsive crops on the media
-   frame in Webflow; the inner clipping wrapper must use the same ratio. */
+/* Base has a square photo. Navy sets its responsive crop on the media frame. */
 ._5050_media > ._5050_photo {
   align-self: start;
   inline-size: 100%;
 }
 
-:where([data-wf--5050--variant="navy"], [data-wf--5050--variant="cards"]) ._5050_media > ._5050_photo {
+:where([data-wf--5050--variant="navy"]) ._5050_media > ._5050_photo {
   aspect-ratio: inherit;
+}
+
+/* Keep the Diagnostic deliverables art direction local to its section. */
+:where(#diagnostic-deliverables)._5050 {
+  --deliverables-gap: 2.5rem;
+
+  & > .container > ._5050_layout {
+    align-items: center;
+    column-gap: clamp(1.5rem, 7.6vw, 7.1875rem);
+  }
+
+  & ._5050_media > ._5050_photo { aspect-ratio: 640 / 700; }
+  & ._5050_content { row-gap: 0; }
+  & ._5050_content > .text-rich-text:empty { display: none; }
+  & ._5050_items, & ._5050_content > .actions { margin-block-start: var(--deliverables-gap); }
 }
 
 /* Media = false selects HubSpot. Its iframe controls the row's height. */
@@ -45,6 +59,20 @@
 }
 
 @media (max-width: 767px) {
+  :where(#diagnostic-deliverables)._5050 {
+    --deliverables-gap: 1.75rem;
+    padding-block: 2.5rem;
+
+    & > .container { padding-inline: 1.25rem; }
+    & ._5050_media > ._5050_photo { aspect-ratio: 353 / 380; }
+    & ._5050_content > .actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center stretch;
+    }
+  }
+
+  ._5050[data-mobile-image-last="true" i] > .container > ._5050_layout > ._5050_media,
   ._5050[data-photo="false" i] > .container > ._5050_layout > ._5050_media {
     /* Override Webflow's ID-based, photo-first mobile grid order. */
     order: 0 !important;
