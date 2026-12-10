@@ -3,15 +3,15 @@
   color: var(--palette--cream--100, #ece6da);
 }
 
-.closing-cta [data-closing-cta-proof]:not(:has(.w-dyn-item .hero-home_logo)) {
+.closing-cta [data-closing-cta-proof]:not(:has(.w-dyn-item :is(.proof-strip_logo, .hero-home_logo))) {
   display: none;
 }
 
-.closing-cta .hero-home_trust-title {
+.closing-cta :is(.proof-strip_title, .hero-home_trust-title) {
   color: inherit;
 }
 
-:is(.closing-cta, .hero-cover_footer) img.hero-home_logo:not(
+:is(.closing-cta, .hero-cover_footer) img:is(.proof-strip_logo, .hero-home_logo):not(
   [data-hero-logo-color="keep original" i],
   [data-hero-logo-color="keep-original" i],
   [data-hero-logo-color="b733462347d9c67bd8295d069b1820ab"]

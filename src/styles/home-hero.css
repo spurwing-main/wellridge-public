@@ -178,7 +178,7 @@ html:not(.wf-design-mode) .hero-home [data-hero-panel][hidden] {
 	}
 }
 
-.hero-home .hero-home_logo:is([data-hero-logo-color="Black"], [data-hero-logo-color="White"]) {
+.hero-home :is(.proof-strip_logo, .hero-home_logo):is([data-hero-logo-color="Black"], [data-hero-logo-color="White"]) {
 	filter: url(#wellridge-logo-navy);
 }
 

@@ -6,28 +6,28 @@
 }
 
 /* Let the label and the CMS list share the footer row with the badge slot. */
-.hero-cover_footer .hero-home_trust-content {
+.hero-cover_footer :is(.proof-strip, .hero-home_trust-content) {
   display: contents;
 }
 
 /* Equal side columns keep the logos centred even when the label is wider than the badge. */
-.hero-cover_footer .hero-home_trust-title,
+.hero-cover_footer :is(.proof-strip_title, .hero-home_trust-title),
 .hero-cover_footer .hero-cover_badge {
   flex: 1 1 0;
   min-inline-size: 0;
 }
 
-.hero-cover_footer .hero-home_trust-title > p {
+.hero-cover_footer :is(.proof-strip_title, .hero-home_trust-title) > p {
   margin: 0;
   color: var(--_color---cream--100);
 }
 
-.hero-cover_footer .hero-home_trust-content > .w-dyn-list {
+.hero-cover_footer :is(.proof-strip, .hero-home_trust-content) > .w-dyn-list {
   flex: 2 1 0;
   min-inline-size: 0;
 }
 
-.hero-cover_footer .hero-home_logos {
+.hero-cover_footer :is(.proof-strip_logos, .hero-home_logos) {
   justify-content: center;
   gap: 0.875rem 1.5rem;
 }
@@ -50,21 +50,21 @@
     padding-block-start: 1.25rem;
   }
 
-  .hero-cover_footer .hero-home_trust-title,
-  .hero-cover_footer .hero-home_trust-content > .w-dyn-list {
+  .hero-cover_footer :is(.proof-strip_title, .hero-home_trust-title),
+  .hero-cover_footer :is(.proof-strip, .hero-home_trust-content) > .w-dyn-list {
     flex: 0 0 100%;
   }
 
-  .hero-cover_footer .hero-home_trust-title > p {
+  .hero-cover_footer :is(.proof-strip_title, .hero-home_trust-title) > p {
     font-size: 0.875rem;
   }
 
-  .hero-cover_footer .hero-home_logos {
+  .hero-cover_footer :is(.proof-strip_logos, .hero-home_logos) {
     justify-content: flex-start;
     column-gap: 1.125rem;
   }
 
-  .hero-cover_footer .hero-home_logo {
+  .hero-cover_footer :is(.proof-strip_logo, .hero-home_logo) {
     block-size: 1rem;
     max-inline-size: 100%;
   }

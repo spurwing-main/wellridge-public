@@ -4,7 +4,7 @@
 }
 
 /* Keep the shared label available to assistive technology in the logo-only layout. */
-.about-timeline_clients .hero-home_trust-title {
+.about-timeline_clients :is(.proof-strip_title, .hero-home_trust-title) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -14,13 +14,13 @@
   white-space: nowrap;
 }
 
-.about-timeline_clients .hero-home_logos {
+.about-timeline_clients :is(.proof-strip_logos, .hero-home_logos) {
   justify-content: space-between;
   column-gap: var(--_sizes---20);
   row-gap: 1rem;
 }
 
-.about-timeline_clients .hero-home_logo {
+.about-timeline_clients :is(.proof-strip_logo, .hero-home_logo) {
   width: auto;
   height: 2rem;
   max-width: 8.5625rem;
@@ -34,7 +34,7 @@
     gap: var(--_sizes---24) 2rem;
   }
 
-  .about-timeline_clients .hero-home_logos {
+  .about-timeline_clients :is(.proof-strip_logos, .hero-home_logos) {
     justify-content: flex-start;
   }
 
@@ -53,11 +53,11 @@
     width: 6.8125rem;
   }
 
-  .about-timeline_clients .hero-home_logos {
+  .about-timeline_clients :is(.proof-strip_logos, .hero-home_logos) {
     justify-content: flex-start;
   }
 
-  .about-timeline_clients .hero-home_logo {
+  .about-timeline_clients :is(.proof-strip_logo, .hero-home_logo) {
     height: 1rem;
     max-height: 1rem;
     max-width: 7.1875rem;
