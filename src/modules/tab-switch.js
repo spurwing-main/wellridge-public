@@ -40,7 +40,7 @@ export function initTabSwitch(list, tabs, initialTab, showPanel) {
         event.preventDefault();
         const next = tabs[destinations[event.key]];
         setTabStop(next);
-        next.focus();
+        next.focus({ preventScroll: true });
       } else if (event.key === " " || event.key === "Enter") {
         event.preventDefault();
         select(tab, true);

@@ -3,7 +3,7 @@ import { initTabSwitch } from "./tab-switch.js";
 const mounted = new WeakMap();
 let sequence = 0;
 
-function mount(section, body, panels) {
+function mount(section, body, panels, rows) {
   const doc = section.ownerDocument;
   const view = doc.defaultView;
   const header = section.querySelector(".tabbed-cards_header");
@@ -19,6 +19,9 @@ function mount(section, body, panels) {
   list.setAttribute("role", "tablist");
   list.setAttribute("aria-labelledby", heading.id);
   const motion = view.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = view.matchMedia("(max-width: 767px)");
+  const group = doc.createElement("div");
+  group.className = "tabbed-cards_group";
   let selected = 0;
   let animation;
   let targetHeight;
@@ -41,20 +44,35 @@ function mount(section, body, panels) {
   });
 
   function showPanel(tab, animate) {
+    const returnToCards = animate && mobile.matches &&
+      rows[selected].getBoundingClientRect().top < list.getBoundingClientRect().bottom - 1;
     const from = animate ? body.getBoundingClientRect().height : 0;
     animation?.cancel();
     selected = tabs.indexOf(tab);
     panels.forEach((panel, index) => { panel.hidden = index !== selected; });
     if (!animate) return;
     targetHeight = panels[selected].getBoundingClientRect().height;
-    if (motion.matches || !body.animate || Math.abs(from - targetHeight) < 1) return;
-    // The underlying layout stays auto. Cancelling or finishing restores natural flow.
-    animation = body.animate(
-      [{ height: `${from}px`, overflow: "clip" }, { height: `${targetHeight}px`, overflow: "clip" }],
-      { duration: 240, easing: "cubic-bezier(.25,.1,.25,1)" }
-    );
+    if (!motion.matches && body.animate && Math.abs(from - targetHeight) >= 1) {
+      // The underlying layout stays auto. Cancelling or finishing restores natural flow.
+      animation = body.animate(
+        [{ height: `${from}px`, overflow: "clip" }, { height: `${targetHeight}px`, overflow: "clip" }],
+        { duration: 240, easing: "cubic-bezier(.25,.1,.25,1)" }
+      );
+    }
+    if (returnToCards) {
+      // Scrolling up can reveal the fixed Nav even when it was hidden at activation.
+      const nav = doc.querySelector(".header [data-wellridge-nav]");
+      const navHeight = nav?.getBoundingClientRect().height ?? 0;
+      const gap = parseFloat(view.getComputedStyle(body).marginBlockStart) || 0;
+      const targetTop = navHeight + list.getBoundingClientRect().height + gap;
+      const delta = rows[selected].getBoundingClientRect().top - targetTop;
+      if (delta < 0) view.scrollBy({ top: delta, behavior: "instant" });
+    }
   }
 
+  // Give the sticky control the full card group as its boundary, ahead of any footer.
+  header.before(group);
+  group.append(header, body);
   header.append(list);
   const disposeSwitch = initTabSwitch(list, tabs, tabs[0], showPanel);
   const observer = new view.ResizeObserver(() => {
@@ -71,6 +89,7 @@ function mount(section, body, panels) {
     motion.removeEventListener("change", reduceMotion);
     animation?.cancel();
     list.remove();
+    group.replaceWith(header, body);
     if (!originalHeadingId) heading.removeAttribute("id");
     panels.forEach((panel, i) => {
       panel.hidden = false;
@@ -99,7 +118,7 @@ export function initTabbedCards(root = document) {
         unmount?.();
         unmount = undefined;
       } else if (!unmount) {
-        unmount = mount(section, body, panels);
+        unmount = mount(section, body, panels, rows);
       }
     }
     sync();

@@ -7,9 +7,11 @@ it("restores the selected tab stop when focus leaves before activation", () => {
   const tabs = [...list.children];
   const showPanel = vi.fn();
   const dispose = initTabSwitch(list, tabs, tabs[1], showPanel);
+  const focusFirst = vi.spyOn(tabs[0], "focus");
   tabs[1].focus();
   tabs[1].dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
   expect(document.activeElement).toBe(tabs[0]);
+  expect(focusFirst).toHaveBeenCalledWith({ preventScroll: true });
   expect(tabs[1].getAttribute("aria-selected")).toBe("true");
   expect(showPanel.mock.calls).toEqual([[tabs[1], false]]);
   list.nextElementSibling.focus();
