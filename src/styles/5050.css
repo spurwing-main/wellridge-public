@@ -3,6 +3,32 @@
   order: -1;
 }
 
+/* Contact reserves the left column for HS and centres the copy in the rest. */
+.schedule-call ._5050_content { min-inline-size: 0; }
+.schedule-call .section-header { row-gap: 1.5rem; }
+.schedule-call .section-header .title_text { font-size: var(--_type---title--xl); }
+.schedule-call .section-header .paragraph_text { font-size: 1.25rem; line-height: 1.4; }
+
+@media (min-width: 768px) {
+  .schedule-call > .container > .schedule-call_layout {
+    grid-template-columns: minmax(0, 59fr) minmax(0, 57fr);
+    column-gap: 0;
+  }
+
+  .schedule-call ._5050_content {
+    justify-self: center;
+    inline-size: min(26.25rem, calc(100% - 3rem));
+    row-gap: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .schedule-call ._5050_content { row-gap: 1.75rem; }
+  .schedule-call .section-header { row-gap: 1rem; }
+  .schedule-call .section-header .title_text { font-size: var(--_type---title--lg); line-height: 1.1; }
+  .schedule-call .section-header .paragraph_text { font-size: 1rem; }
+}
+
 /* Base has a square photo. Navy sets its responsive crop on the media frame. */
 ._5050_media > ._5050_photo {
   align-self: start;
@@ -79,9 +105,12 @@
   }
 
   /* Keep the provider's 312px minimum inside both viewport edges. */
-  ._5050[data-photo="false" i] > .container,
-  #schedule-a-call > .container:has(.meetings-iframe-container) {
+  ._5050[data-photo="false" i] > .container {
     padding-inline: min(var(--container--padding-inline), max(0px, (100% - 312px) / 2));
+  }
+
+  .schedule-call > .container {
+    padding-inline: min(1.25rem, max(0px, (100% - 312px) / 2));
   }
 }
 
