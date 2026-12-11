@@ -122,7 +122,7 @@
 	align-items: center;
 	gap: 0.75rem 3rem;
 	padding: 1.75rem 0;
-	border-block-end: 1px solid var(--_color---navy--020, #cdd1de);
+	border-block-end: 1px solid var(--_color---navy--100);
 	border-radius: 0;
 	background: transparent;
 }
