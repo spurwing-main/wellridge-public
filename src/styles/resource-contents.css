@@ -1,0 +1,25 @@
+.resource-contents_list:has([aria-current="location"]) .w--current:not([aria-current="location"]) {
+	border-left-color: var(--_color---navy--100, #071c59);
+}
+
+.resource-contents_link[aria-current="location"] {
+	border-inline-start-color: var(--_color---gold--100, #d4a96f);
+	font-weight: 500;
+}
+
+.resource-item-main_sidebar:has(> .resource-contents[hidden]) {
+	display: none;
+}
+
+.resource-item-main_layout:has(.resource-contents[hidden]) {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+	.resource-contents {
+		position: sticky;
+		inset-block-start: var(--nav--height);
+		max-block-size: calc(100dvh - var(--nav--height) - 1rem);
+		overflow-y: auto;
+	}
+}

@@ -1,0 +1,39 @@
+.breadcrumb-bar_layout {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	column-gap: 1rem;
+}
+
+.breadcrumb-bar_layout > .u-link-arrow {
+	flex: none;
+}
+
+.breadcrumb-bar_layout > .u-link-arrow.is-reversed:not(:hover, :focus-visible) {
+	text-decoration-line: none;
+}
+
+.breadcrumb-bar_crumbs {
+	align-items: baseline;
+	min-inline-size: 0;
+	column-gap: 0.625rem;
+	white-space: nowrap;
+}
+
+.breadcrumb-bar_crumbs > a {
+	flex: none;
+}
+
+.breadcrumb-bar_crumbs > a::after {
+	content: "/" / "";
+	display: inline-block;
+	margin-inline-start: 0.625rem;
+	pointer-events: none;
+}
+
+.breadcrumb-bar_crumbs > [aria-current="page"] {
+	min-inline-size: 0;
+	max-inline-size: 20.0625rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}

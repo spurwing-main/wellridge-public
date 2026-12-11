@@ -43,6 +43,12 @@ html:has(.header [data-wellridge-nav]) {
 	--nav-foreground: var(--wellridge-nav-cream);
 }
 
+.header[data-wf--header--variant="transparent-navy-text"]
+	[data-wellridge-nav]:where(:not([data-nav-scroll="shown"], [data-nav-scroll="hidden"], [data-menu-open="true"])) {
+	--nav-surface: var(--_nav---surface--base);
+	--nav-foreground: var(--_nav---text--link);
+}
+
 .header[data-wf--header--variant="navy"] [data-wellridge-nav],
 .header
 	[data-wellridge-nav]:is(

@@ -122,7 +122,7 @@
   }
 
   /* Rich Text and Paragraph share inline link styling. Classed links own their styles. */
-  :is(.w-richtext, .text-rich-text, .paragraph_text) a:not([class]) {
+  :is(.w-richtext, .text-rich-text, .paragraph_text) a:not([class]):not(:where(.u-link-arrow a)) {
     color: inherit;
     text-decoration-line: underline;
     text-decoration-thickness: 0.0625em;
@@ -130,4 +130,29 @@
     @media (hover: hover) and (pointer: fine) {
       &:hover { text-decoration-line: none; }
     }
+  }
+
+  /* Resources collection template: article body. */
+  .resource-item-main_main .text-rich-text :is(p, ol, ul) {
+    max-width: 45rem;
+  }
+
+  .resource-item-main_main .text-rich-text img {
+    border-radius: 1rem;
+    overflow: clip;
+  }
+
+  .resource-item-main_main .text-rich-text figure:is(.w-richtext-figure-type-image, [data-rt-type="image"], :has(img)) {
+    margin-block: 2rem;
+  }
+
+  .resource-item-main_main .text-rich-text figure:has(img) > div {
+    vertical-align: top;
+  }
+
+  .resource-item-main_main .text-rich-text figure:has(img) > figcaption {
+    margin-block-start: 0;
+    padding-block-start: 0.75rem;
+    font-size: 0.875rem;
+    text-align: left;
   }

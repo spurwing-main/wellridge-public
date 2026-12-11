@@ -1,0 +1,148 @@
+.resource-item-hero_main-layout:not(:has(> .resource-item-hero_media:not([hidden], .w-condition-invisible))) {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.resource-item-hero_details {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.875rem 2rem;
+	padding: 1.75rem var(--container--offset);
+	background-color: var(--_color---cream--100, #ece6da);
+	color: var(--_color---navy--100, #071c59);
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+.resource-item-hero_details-items,
+.resource-item-hero_author {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.resource-item-hero_author > .avatar {
+	flex: none;
+	width: 3.25rem;
+	height: 3.25rem;
+	object-fit: cover;
+}
+
+.resource-item-hero_author > img:is(:not([src]), [src=""], [src*="/plugins/Basic/assets/placeholder."]),
+.resource-item-hero_author-copy > :empty,
+.resource-item-hero_details-items:not(:has(> :not([hidden], .w-condition-invisible))),
+.resource-item-hero_details-items > :is([hidden], .w-condition-invisible) {
+	display: none;
+}
+
+.resource-item-hero_author-copy {
+	display: grid;
+	gap: 0.125rem;
+}
+
+.resource-item-hero_author-copy > :first-child,
+.resource-item-hero_copy {
+	font-weight: 500;
+}
+
+.resource-item-hero_details-items > :not([hidden], .w-condition-invisible) ~ .resource-item-hero_date {
+	position: relative;
+	padding-inline-start: calc(1rem + 1px);
+}
+
+.resource-item-hero_details-items > :not([hidden], .w-condition-invisible) ~ .resource-item-hero_date::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 50%;
+	width: 1px;
+	height: 2.25rem;
+	transform: translateY(-50%);
+	background: currentColor;
+}
+
+.resource-item-hero_share {
+	flex: none;
+	margin-inline-start: auto;
+	max-inline-size: min(100%, 18rem);
+	overflow-wrap: anywhere;
+}
+
+.resource-item-hero_copy {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-family: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.resource-item-hero_share-status:not(:empty) {
+	display: block;
+	margin-block-start: 0.25rem;
+	font-size: 0.875rem;
+}
+
+@media (max-width: 767px) {
+	.resource-item-hero_details,
+	.resource-item-hero_details-items {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.resource-item-hero_details {
+		padding-block: 1.25rem;
+		padding-inline: max(1.25rem, var(--container--offset));
+	}
+
+	.resource-item-hero_details-items {
+		gap: 0;
+	}
+
+	.resource-item-hero_author {
+		gap: 0.75rem;
+	}
+
+	.resource-item-hero_author > .avatar {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+
+	.resource-item-hero_author-copy > :first-child {
+		line-height: 1.3;
+	}
+
+	.resource-item-hero_author-copy > :nth-child(2),
+	.resource-item-hero_copy {
+		font-size: 0.875rem;
+	}
+
+	.resource-item-hero_date {
+		font-size: 0.75rem;
+		line-height: 1.2;
+		opacity: 0.8;
+	}
+
+	.resource-item-hero_details-items > :not([hidden], .w-condition-invisible) ~ .resource-item-hero_date {
+		padding-inline-start: 0;
+		margin-block-start: 0.875rem;
+	}
+
+	.resource-item-hero_details-items > .resource-item-hero_date:not([hidden], .w-condition-invisible) ~ .resource-item-hero_date {
+		margin-block-start: 0.25rem;
+	}
+
+	.resource-item-hero_details-items > .resource-item-hero_date::before {
+		display: none;
+	}
+
+	.resource-item-hero_share {
+		margin-inline-start: 0;
+		line-height: 1.2;
+	}
+}
