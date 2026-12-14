@@ -42,37 +42,54 @@
 }
 
 :is(
-	ul.u-checklist-gold, .u-checklist-gold > ul,
-	ul.u-checklist-navy, .u-checklist-navy > ul,
-	ul.u-crosslist-navy, .u-crosslist-navy > ul
+	ul.u-checklist-gold,
+	.u-checklist-gold > ul,
+	ul.u-checklist-navy,
+	.u-checklist-navy > ul,
+	ul.u-crosslist-navy,
+	.u-crosslist-navy > ul
 ) {
 	padding-inline-start: 0;
 	list-style: disc outside;
 }
 
 :is(
-	ul.u-checklist-gold, .u-checklist-gold > ul,
-	ul.u-checklist-navy, .u-checklist-navy > ul,
-	ul.u-crosslist-navy, .u-crosslist-navy > ul
-) > li {
+		ul.u-checklist-gold,
+		.u-checklist-gold > ul,
+		ul.u-checklist-navy,
+		.u-checklist-navy > ul,
+		ul.u-crosslist-navy,
+		.u-crosslist-navy > ul
+	)
+	> li {
 	margin-block: 0;
 	padding-inline-start: 1.6em;
 	background: var(--checklist-icon) left calc(0.5lh - 0.5em) / 1em 1em no-repeat;
+	font-weight: 500;
 }
 
 :is(
-	ul.u-checklist-gold, .u-checklist-gold > ul,
-	ul.u-checklist-navy, .u-checklist-navy > ul,
-	ul.u-crosslist-navy, .u-crosslist-navy > ul
-) > li::marker {
+		ul.u-checklist-gold,
+		.u-checklist-gold > ul,
+		ul.u-checklist-navy,
+		.u-checklist-navy > ul,
+		ul.u-crosslist-navy,
+		.u-crosslist-navy > ul
+	)
+	> li::marker {
 	color: transparent;
 }
 
 :is(
-	ul.u-checklist-gold, .u-checklist-gold > ul,
-	ul.u-checklist-navy, .u-checklist-navy > ul,
-	ul.u-crosslist-navy, .u-crosslist-navy > ul
-) > li + li {
+		ul.u-checklist-gold,
+		.u-checklist-gold > ul,
+		ul.u-checklist-navy,
+		.u-checklist-navy > ul,
+		ul.u-crosslist-navy,
+		.u-crosslist-navy > ul
+	)
+	> li
+	+ li {
 	margin-block-start: 0.8em;
 }
 
