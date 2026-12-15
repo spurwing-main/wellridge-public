@@ -11,7 +11,7 @@
 }
 
 [data-hover-group]:has([data-hover-item]:hover) [data-hover-item]:not(:hover) {
-	opacity: 0.6;
+	opacity: var(--hover-sibling-opacity, 0.6);
 }
 
 .footer-link,

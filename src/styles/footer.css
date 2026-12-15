@@ -1,3 +1,18 @@
+.footer-link {
+	--hover-sibling-opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.footer-link:not(:focus-visible) {
+		--hover-sibling-opacity: 0.5;
+	}
+
+	/* A lone social link has no siblings to dim. */
+	[role="listitem"]:only-child > .footer-social-link:hover:not(:focus-visible) {
+		opacity: 0.7;
+	}
+}
+
 /* Only the populated inner slot needs to offset the links' outside half-padding. */
 .footer-content[data-link-spacing="padded"] .footer-link-list > .footer-link-list:has(> [role="listitem"]) {
 	margin-block: -0.3125rem;

@@ -29,8 +29,28 @@ details[data-accordion="item"][open] > summary [data-accordion-faq-plus] {
 	transform: rotate(90deg);
 }
 
-.faq_list .faq-item:not(:first-child) {
-	border-block-start: 1px solid var(--_color---navy--100);
+/* Slot items are siblings themselves. CMS items have a Collection Item wrapper. */
+.faq_list :nth-child(n + 2 of
+	.faq-item:not(.w-dyn-item > .faq-item, [hidden], .w-condition-invisible, .u-display-none),
+	.w-dyn-item:not([hidden], .w-condition-invisible, .u-display-none):has(> .faq-item:not([hidden], .w-condition-invisible, .u-display-none))
+) {
+	&.faq-item,
+	&.w-dyn-item > .faq-item {
+		border-block-start: 1px solid var(--_color---navy--100);
+
+		@media (width <= 767px) {
+			border-block-start-color: transparent;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset-block-start: 0;
+				inset-inline: var(--faq--padding-inline);
+				pointer-events: none;
+				border-block-start: 1px solid var(--_color---navy--100);
+			}
+		}
+	}
 }
 
 .faq-item > details:not([open]) > .faq-item_trigger::after {
@@ -42,23 +62,23 @@ details[data-accordion="item"][open] > summary [data-accordion-faq-plus] {
 }
 
 @media (width <= 767px) {
-	.faq_list .faq-item:first-child {
-		padding-top: 0.25rem;
-	}
-	.faq_list .faq-item:last-child {
-		padding-bottom: 0.25rem;
-	}
-	.faq_list .faq-item:not(:first-child) {
-		border-block-start-color: transparent;
+	.faq_list :nth-child(1 of
+		.faq-item:not(.w-dyn-item > .faq-item, [hidden], .w-condition-invisible, .u-display-none),
+		.w-dyn-item:not([hidden], .w-condition-invisible, .u-display-none):has(> .faq-item:not([hidden], .w-condition-invisible, .u-display-none))
+	) {
+		&.faq-item,
+		&.w-dyn-item > .faq-item {
+			padding-top: 0.25rem;
+		}
 	}
 
-	.faq-item:not(:first-child)::after,
-	.faq_list > .w-dyn-list > .w-dyn-items > .w-dyn-item + .w-dyn-item > .faq-item::after {
-		content: "";
-		position: absolute;
-		inset-block-start: 0;
-		inset-inline: var(--faq--padding-inline);
-		pointer-events: none;
-		border-block-start: 1px solid var(--_color---navy--100);
+	.faq_list :nth-last-child(1 of
+		.faq-item:not(.w-dyn-item > .faq-item, [hidden], .w-condition-invisible, .u-display-none),
+		.w-dyn-item:not([hidden], .w-condition-invisible, .u-display-none):has(> .faq-item:not([hidden], .w-condition-invisible, .u-display-none))
+	) {
+		&.faq-item,
+		&.w-dyn-item > .faq-item {
+			padding-bottom: 0.25rem;
+		}
 	}
 }

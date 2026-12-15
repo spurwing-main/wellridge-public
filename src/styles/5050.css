@@ -164,12 +164,6 @@
 	margin-block: 0;
 }
 
-._5050[data-wf--5050--variant="navy"] ._5050_content > .actions .button {
-	--_button---border--stroke: var(--_color---cream--100);
-	--_button---surface--base: var(--_color---navy--000);
-	--_button---text--label: var(--_color---cream--100);
-}
-
 /* A 5050 slot accepts components directly. Its first item sets the spacing
    for the group. Numbering starts again in each slot that contains steps. */
 ._5050_items:has(> .numbered-step) {

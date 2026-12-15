@@ -140,21 +140,11 @@ html:has(.header [data-wellridge-nav]) {
 	display: none;
 }
 
-.header
-	[data-wellridge-nav]
-	.nav_actions
-	:is([data-wf--button--variant="alternate-light"], [data-wf--button--variant="alternate-dark"])
-	> .button {
-	color: var(--nav-foreground);
-}
-
-.header
-	[data-wellridge-nav]
-	.nav_actions
-	:is([data-wf--button--variant="alternate-light"], [data-wf--button--variant="alternate-dark"])
-	> .button:not(:focus-visible) {
-	outline: 1px solid currentColor;
-	outline-offset: -1px;
+/* Outline uses section text for its label and link colour for its border.
+   Both follow the nav as it changes on scroll or when the menu opens. */
+.header [data-wellridge-nav] .nav_actions {
+	--_theme---section--text: var(--nav-foreground);
+	--_theme---text--link: var(--nav-foreground);
 }
 
 .header [data-wellridge-nav] .nav_actions .button {
@@ -221,19 +211,6 @@ html:has(.header [data-wellridge-nav]) {
 	}
 	.header [data-wellridge-nav] .nav_actions {
 		gap: clamp(0.5rem, 1.2vw, 1.125rem);
-	}
-}
-
-@media (min-width: 1200px) {
-	.header
-		[data-wellridge-nav]
-		.nav_actions
-		:is([data-wf--button--variant="alternate-light"], [data-wf--button--variant="alternate-dark"])
-		.button {
-		min-inline-size: 11.25rem;
-	}
-	.header [data-wellridge-nav] .nav_actions [data-wf--button--variant="wellridge-primary"] .button {
-		min-inline-size: 8.1875rem;
 	}
 }
 

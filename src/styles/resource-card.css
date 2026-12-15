@@ -189,6 +189,7 @@
 [data-wf--resource-card--variant="wide"] .resource-card_summary:not(:empty) {
 	display: block;
 	max-width: 44rem;
+	line-height: 1.4;
 }
 
 [data-wf--resource-card--variant="wide"] .resource-card_date {
