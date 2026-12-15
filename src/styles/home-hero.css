@@ -178,10 +178,6 @@ html:not(.wf-design-mode) .hero-home [data-hero-panel][hidden] {
 	}
 }
 
-.hero-home :is(.proof-strip_logo, .hero-home_logo):is([data-hero-logo-color="Black"], [data-hero-logo-color="White"]) {
-	filter: url(#wellridge-logo-navy);
-}
-
 /* On the canvas each slot item gets its own copy of the native layout grid.
    Pass its responsive tracks through Webflow's display: contents slot. */
 html.wf-design-mode .hero-home_layout {

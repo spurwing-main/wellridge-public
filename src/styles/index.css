@@ -10,6 +10,7 @@
 @import "./home-hero.css";
 @import "./hero-cover.css";
 @import "./closing-cta.css";
+@import "./proof-strip.css";
 @import "./nav-scroll.css";
 @import "./footer.css";
 @import "./button.css";
@@ -35,6 +36,10 @@
 
 @import "./featured-case-studies.css";
 @import "./case-study-card.css";
+@import "./case-study-hero.css";
+@import "./project-summary.css";
+@import "./case-study-quote.css";
+@import "./case-study-highlights.css";
 @import "./home-services-overview.css";
 @import "./resource-card.css";
 @import "./resource-pagination.css";

@@ -1,0 +1,106 @@
+.case-study-quote {
+	padding-block: clamp(3.5rem, 6.35vw, 6rem);
+}
+
+.case-study-quote_layout {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(2rem, 6.35vw, 6rem);
+	max-inline-size: 79.5rem;
+	margin-inline: auto;
+}
+
+.case-study-quote_media {
+	flex: 0 0 min(38%, 30rem);
+	aspect-ratio: 6 / 7;
+	border-radius: 1rem;
+	overflow: hidden;
+}
+
+.case-study-quote_media > .u-cover {
+	object-fit: cover;
+}
+
+.case-study-quote_content {
+	flex: 1;
+	min-inline-size: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+	overflow-wrap: anywhere;
+	color: var(--_color---cream--100);
+}
+
+/* Webflow can omit the conditional portrait or keep its wrapper hidden. */
+.case-study-quote_layout:not(:has(> .case-study-quote_media:not([hidden], .w-condition-invisible))) .case-study-quote_content {
+	align-items: center;
+	text-align: center;
+}
+
+.case-study-quote_quote {
+	max-inline-size: 42.5rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var(--_color---white--100);
+	font: 500 var(--_type---title--lg) / 1 var(--_type---ff--title);
+	letter-spacing: -0.01em;
+}
+
+.case-study-quote_credit {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.case-study-quote_name {
+	color: var(--_color---gold--100);
+	font: 500 1.25rem / 1.2 var(--_type---ff--title);
+}
+
+.case-study-quote_pos {
+	font: 400 1.125rem / 1.4 var(--_type---ff--body);
+}
+
+@media (max-width: 767px) {
+	.case-study-quote {
+		padding-block: 2.5rem;
+	}
+
+	.case-study-quote > .container {
+		padding-inline: max(1.25rem, var(--container--padding-inline));
+	}
+
+	.case-study-quote_layout {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 1.75rem;
+		max-inline-size: 42.5rem;
+	}
+
+	.case-study-quote_media {
+		flex: none;
+		aspect-ratio: 353 / 380;
+		border-radius: 0.75rem;
+	}
+
+	.case-study-quote_content {
+		flex: none;
+		gap: 1rem;
+	}
+
+	.case-study-quote_quote {
+		color: inherit;
+		font-size: 1.625rem;
+		line-height: 1.15;
+	}
+
+	.case-study-quote_name {
+		font: 500 1rem / 1.3 var(--_type---ff--body);
+	}
+
+	.case-study-quote_pos {
+		font-size: 0.875rem;
+	}
+}

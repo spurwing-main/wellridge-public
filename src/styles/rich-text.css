@@ -132,27 +132,71 @@
     }
   }
 
-  /* Resources collection template: article body. */
+  /* Case Studies use one measure. Resources allow wider figures than prose. */
+  .case-study-main .text-rich-text {
+    max-width: 47.5rem;
+    margin-inline: auto;
+  }
+
   .resource-item-main_main .text-rich-text :is(p, ol, ul) {
     max-width: 45rem;
   }
 
-  .resource-item-main_main .text-rich-text img {
-    border-radius: 1rem;
-    overflow: clip;
+  :is(.case-study-main, .resource-item-main_main) .text-rich-text {
+    /* Imported images can retain the original file's HTML height. */
+    & img {
+      height: auto;
+      border-radius: 1rem;
+      overflow: clip;
+    }
+
+    & figure:is(.w-richtext-figure-type-image, [data-rt-type="image"], :has(img)) {
+      margin-block: 2rem;
+
+      /* Webflow otherwise caps unaligned figures at 60% and uses table layout. */
+      &:not(.w-richtext-align-floatleft, .w-richtext-align-floatright) {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+
+        & > div,
+        & > figcaption,
+        & img {
+          display: block;
+          width: 100%;
+        }
+      }
+
+      & > figcaption {
+        margin-block-start: 0;
+        padding-block-start: 0.75rem;
+        font-size: 0.875rem;
+        text-align: left;
+
+        @media (max-width: 767px) {
+          font-size: 0.75rem;
+        }
+      }
+    }
   }
 
-  .resource-item-main_main .text-rich-text figure:is(.w-richtext-figure-type-image, [data-rt-type="image"], :has(img)) {
-    margin-block: 2rem;
-  }
+  @media (max-width: 767px) {
+    .case-study-main {
+      padding-block: 1.25rem 2.5rem;
+    }
 
-  .resource-item-main_main .text-rich-text figure:has(img) > div {
-    vertical-align: top;
-  }
+    .case-study-main > .container {
+      padding-inline: max(1.25rem, var(--container--padding-inline));
+    }
 
-  .resource-item-main_main .text-rich-text figure:has(img) > figcaption {
-    margin-block-start: 0;
-    padding-block-start: 0.75rem;
-    font-size: 0.875rem;
-    text-align: left;
+    :is(.case-study-main, .resource-item-main_main) .w-richtext.text-rich-text {
+      & h2 {
+        font-size: 1.625rem;
+        line-height: 1.15;
+      }
+
+      & img {
+        border-radius: 0.75rem;
+      }
+    }
   }

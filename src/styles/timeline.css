@@ -10,7 +10,6 @@
 		content: "";
 		display: block;
 		position: absolute;
-		/* left: calc(-1 * var(--timeline--dot-size) / 2); */
 		left: 0;
 		top: calc(-1 * var(--timeline--dot-size) / 2);
 		width: var(--timeline--dot-size);
@@ -20,7 +19,7 @@
 	}
 }
 
-/* Webflow can omit the variant attribute on the default. Older About markup also omits it. */
+/* An unlabelled Timeline uses Stages, except inside older About sections that use Milestones. */
 @media (min-width: 768px) {
   .timeline:is([data-wf--timeline--variant="stages"], [data-wf--timeline--variant="base"], :not([data-wf--timeline--variant], .about-timeline *)) {
     container: timeline-stages / inline-size;
@@ -67,19 +66,20 @@
 
   & .timeline-item::before {
     box-sizing: border-box;
+    z-index: 1;
     inset: 0 auto auto 0;
     inline-size: var(--milestone-dot);
     block-size: var(--milestone-dot);
     box-shadow: 0 0 0 var(--milestone-ring) var(--_color---white--100);
   }
 
-  /* Flex items share a width within each row. Its first incoming rail lies outside the list. */
-  & .timeline-item:not(:first-child)::after {
+  /* The dot and its ring mask the line. Extend through the gap on the left so every line
+     ends at its own item's right edge. The list clips that extension at each row start. */
+  & .timeline-item::after {
     content: "";
     position: absolute;
     inset-block-start: calc((var(--milestone-dot) - 1px) / 2);
-    inset-inline-end: calc(100% + var(--milestone-ring));
-    inline-size: calc(100% + var(--milestone-gap) - var(--milestone-dot) - 2 * var(--milestone-ring));
+    inset-inline: calc(-1 * var(--milestone-gap)) 0;
     border-block-start: 1px solid var(--_color---gold--100);
     pointer-events: none;
   }
