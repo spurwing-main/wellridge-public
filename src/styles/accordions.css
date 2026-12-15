@@ -52,7 +52,8 @@ details[data-accordion="item"][open] > summary [data-accordion-faq-plus] {
 		border-block-start-color: transparent;
 	}
 
-	.faq-item:not(:first-child):after {
+	.faq-item:not(:first-child)::after,
+	.faq_list > .w-dyn-list > .w-dyn-items > .w-dyn-item + .w-dyn-item > .faq-item::after {
 		content: "";
 		position: absolute;
 		inset-block-start: 0;
