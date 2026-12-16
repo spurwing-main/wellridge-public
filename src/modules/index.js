@@ -13,7 +13,6 @@ import { initSchedulingWidgets } from "./scheduling-widget.js";
 import { initServicesComparison } from "./services-comparison.js";
 import { initTabbedCards } from "./tabbed-cards.js";
 import { initTextReveal } from "./text-reveal.js";
-import { initVideo } from "./video.js";
 
 export const modules = [
   { name: "homeHero", init: initHomeHero },
@@ -31,5 +30,4 @@ export const modules = [
   { name: "servicesComparison", init: initServicesComparison },
   { name: "tabbedCards", init: initTabbedCards },
   { name: "textReveal", init: initTextReveal },
-  { name: "video", init: initVideo },
 ];
