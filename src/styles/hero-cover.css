@@ -68,4 +68,14 @@
     block-size: 1rem;
     max-inline-size: 100%;
   }
+
+  .hero-cover_footer .hero-cover_badge:has(.hero-home_badge) {
+    display: block;
+    /* Add to the row gap for 1.5rem between the logos and the badge. */
+    margin-block-start: 0.75rem;
+  }
+
+  .hero-cover_footer .hero-home_badge {
+    margin-inline-start: 0;
+  }
 }

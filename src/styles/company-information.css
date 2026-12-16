@@ -11,6 +11,29 @@
 	margin-block-end: 0;
 }
 
+@media (min-width: 768px) {
+	.company-information_contact {
+		position: relative;
+		isolation: isolate;
+	}
+
+	/* Figma shows the top-left 300 × 151px of a 420px W on the 440px card.
+	   Scale the crop with the card and blend only with its cream background. */
+	.company-information_contact::before {
+		content: "";
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		width: calc(100% * 300 / 440);
+		aspect-ratio: 300 / 151;
+		border-bottom-right-radius: inherit;
+		background: url("https://cdn.prod.website-files.com/6afec724b3df3502c6a64c49/6b0977d5286a8d54c797fd5e_wellridge-w-footer-graphic.svg") top left / 140% auto no-repeat;
+		mix-blend-mode: screen;
+		z-index: -1;
+		pointer-events: none;
+	}
+}
+
 @media (max-width: 479px) {
 	.company-information > .container {
 		padding-inline: var(--_sizes---20);

@@ -16,7 +16,8 @@
     display: none;
   }
 
-  & .tabbed-cards_panels:has(> :first-child .compact-image-cards_row :not(.u-display-contents)):has(> :last-child .compact-image-cards_row :not(.u-display-contents)) {
+  /* A single published panel is both the first and the last child. */
+  & .tabbed-cards_panels:has(> [data-tab-panel]:first-child:not(:only-child) .compact-image-cards_row :not(.u-display-contents)):has(> [data-tab-panel]:last-child .compact-image-cards_row :not(.u-display-contents)) {
     --card-group-label-display: block;
   }
 

@@ -22,3 +22,36 @@
 .footer-content[data-link-spacing="padded"] .footer-social-list > .footer-social-list:has(> [role="listitem"]) {
 	margin: -0.1875rem;
 }
+
+@media (max-width: 767px) {
+	/* Anchor the W to the full footer, including the legal links. */
+	.footer-container > .footer-groups {
+		position: static;
+	}
+
+	.footer-decoration > .footer-w {
+		opacity: 1;
+	}
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+	/* Keep the landscape artwork sized to the content between the gutters. */
+	.footer-container {
+		container-type: inline-size;
+	}
+
+	.footer-groups > .footer-decoration {
+		inline-size: 100cqi;
+		margin-inline: auto;
+	}
+}
+
+@media (max-width: 479px) {
+	/* The 393px design crops the lower 44px. Scale that crop with the width
+	   without changing the transform used by the scroll reveal. */
+	.footer-decoration > .footer-w {
+		width: 100%;
+		aspect-ratio: 393 / 244;
+		margin-bottom: calc(-100% * 44 / 393);
+	}
+}

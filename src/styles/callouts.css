@@ -14,3 +14,21 @@
 .photo-callout-row::after {
 	flex-grow: calc(100 - var(--position));
 }
+
+@media (max-width: 767px) {
+	.diagnostic-promo_callouts {
+		justify-content: flex-end;
+		padding-bottom: 1.125rem;
+	}
+
+	/* Keep the editor's staggered positions for wider layouts only. */
+	.diagnostic-promo_callouts .photo-callout-row {
+		--position: 0;
+	}
+
+	/* The stack already provides the gap between labels. */
+	.diagnostic-promo_callouts .photo-callout {
+		margin-top: 0;
+		padding-block: 0.625rem;
+	}
+}

@@ -128,7 +128,13 @@
     text-decoration-thickness: 0.0625em;
     text-underline-offset: 0.15em;
     @media (hover: hover) and (pointer: fine) {
-      &:hover { text-decoration-line: none; }
+      @media (prefers-reduced-motion: no-preference) {
+        transition: text-decoration-color 180ms ease;
+      }
+
+      &:hover {
+        text-decoration-color: color-mix(in srgb, var(--_color---gold--100, #d4a96f) 70%, currentColor);
+      }
     }
   }
 

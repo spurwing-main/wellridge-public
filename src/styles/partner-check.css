@@ -1,0 +1,55 @@
+/* The heading action belongs to Partner check. The policy has its own actions. */
+.partner-check_layout > .section-header .title_text {
+	font-size: var(--_type---title--lg);
+	line-height: 1;
+}
+
+html:not(.wf-design-mode) .partner-check_layout > .actions:not(:has(.button_wrap)) {
+	display: none;
+}
+
+@media (min-width: 768px) {
+	.partner-check_layout:has(> .actions .button_wrap) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) fit-content(45%);
+		align-items: center;
+	}
+
+	.partner-check_layout > .section-header[data-wf--section-header--variant="row"] {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.partner-check_layout > .actions {
+		justify-content: flex-end;
+	}
+
+	.partner-check_layout > .partner-check_content {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 767px) {
+	.partner-check_layout > .section-header .title_text {
+		line-height: 1.1;
+	}
+
+	/* Keep 20px above the button and the usual 28px before the criteria. */
+	.partner-check_layout:has(> .actions .button_wrap) {
+		row-gap: var(--_sizes---20);
+	}
+
+	.partner-check_layout > .actions {
+		padding-block-end: var(--_sizes---8);
+	}
+
+	.partner-check_layout > .actions .button {
+		width: 100%;
+		min-height: 3.0625rem;
+	}
+}
+
+@media (max-width: 479px) {
+	.partner-check > .container {
+		padding-inline: var(--_sizes---20);
+	}
+}

@@ -111,6 +111,16 @@
 }
 
 @media (min-width: 768px) {
+  /* HubSpot centres the calendar inside its iframe. Limit this placement to
+     the 400px card plus two 4px gutters, then offset the leading gutter so the
+     visible card lines up with the Price and terms heading and button.
+     Recheck both values if HubSpot changes its layout. Let the embed set its
+     own height as users move between dates, times and booking details. */
+  .price-terms_meeting > .hubspot-meetings {
+    max-inline-size: 408px;
+    margin-inline-start: -4px;
+  }
+
   #diagnostic-overview .services-checklist_photo { grid-column: 1; grid-row: 1; }
   #diagnostic-overview .services-checklist_copy { grid-column: 2; grid-row: 1; }
   .diagnostic-journey .diagnostic-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }

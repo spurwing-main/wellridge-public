@@ -64,6 +64,8 @@
 }
 
 .resource-item-hero_share {
+	position: relative;
+	background-color: inherit;
 	flex: none;
 	margin-inline-start: auto;
 	max-inline-size: min(100%, 18rem);
@@ -71,6 +73,7 @@
 }
 
 .resource-item-hero_copy {
+	display: block;
 	padding: 0;
 	border: 0;
 	background: transparent;
@@ -82,7 +85,18 @@
 	cursor: pointer;
 }
 
-.resource-item-hero_share-status:not(:empty) {
+/* Overlay the live status so the original button keeps its size and focus. */
+.resource-item-hero_share-status[data-copied] {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background-color: inherit;
+	font-weight: 500;
+	pointer-events: none;
+}
+
+.resource-item-hero_share-status:not(:empty, [data-copied]) {
 	display: block;
 	margin-block-start: 0.25rem;
 	font-size: 0.875rem;
@@ -118,7 +132,7 @@
 	}
 
 	.resource-item-hero_author-copy > :nth-child(2),
-	.resource-item-hero_copy {
+	.resource-item-hero_share {
 		font-size: 0.875rem;
 	}
 
