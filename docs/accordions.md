@@ -2,9 +2,8 @@
 
 Use this contract for the Home Diagnostic rows, the FAQ and other disclosures.
 Render the label and body in the page HTML so both are available before the
-site bundle loads. Put the setup styles from
-[`src/modules/accordions.css`](../src/modules/accordions.css) in Webflow’s global
-CSS. Keep the variant’s layout and typography on its Webflow classes.
+site bundle loads. Edit the setup styles in Webflow under
+**Global code → accordions.css**. Keep the variant’s layout and typography on its Webflow classes.
 
 ```html
 <div data-accordion="component">

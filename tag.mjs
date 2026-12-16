@@ -22,10 +22,8 @@ const match = remote.match(/github\.com[/:]([^/]+)\/([^/]+?)(?:\.git)?$/);
 if (!match) refuse("The origin must be a GitHub repository.");
 const [, owner, repository] = match;
 
-const [mode, cssRef] = process.argv.slice(2);
-const isCss = mode === "--css";
-const ref = (isCss ? cssRef : mode) || "HEAD";
-const artifact = isCss ? "dist/styles.css" : "dist/bundle.js";
+const ref = process.argv[2] || "HEAD";
+const artifact = "dist/bundle.js";
 let sha;
 try {
   sha = git("rev-parse", "--verify", `${ref}^{commit}`);
@@ -48,7 +46,7 @@ function committedFile(file) {
 const files = new Map([[artifact, committedFile(artifact)]]);
 // Older release and rollback tags can still refer to a single-file bundle.
 const carousel = "image-carousel-runtime.js";
-if (!isCss && files.get(artifact).includes(carousel)) {
+if (files.get(artifact).includes(carousel)) {
   files.set(`dist/${carousel}`, committedFile(`dist/${carousel}`));
 }
 
@@ -77,7 +75,5 @@ if (sha === git("rev-parse", "HEAD")) {
 }
 
 const baseUrl = `https://cdn.jsdelivr.net/gh/${owner}/${repository}@${sha}`;
-const tag = isCss
-  ? `<link rel="stylesheet" href="${baseUrl}/${artifact}">`
-  : `<script src="${baseUrl}/loader.js"></script>`;
+const tag = `<script src="${baseUrl}/loader.js"></script>`;
 console.log(`\n${tag}\n`);

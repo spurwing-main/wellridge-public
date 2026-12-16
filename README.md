@@ -1,11 +1,11 @@
 # Wellridge site code
 
-Site JavaScript and custom CSS, with commit-pinned delivery to Webflow.
+Site JavaScript, with commit-pinned delivery to Webflow. Edit site CSS in Webflow.
 
 ```text
 src/              source and module tests
 dist/bundle.js    generated bundle served from jsDelivr
-dist/styles.css   generated stylesheet served from jsDelivr
+dist/image-carousel-runtime.js   on-demand carousel script
 loader.js         source selection and development panel
 library/          implemented modules and setup instructions
 docs/             loader settings and module-writing instructions
@@ -36,48 +36,25 @@ Run from the code repository.
 | Command | Result |
 |---|---|
 | `npm install` | Install dependencies. |
-| `npm run dev` | Serve `/bundle.js` and `/styles.css` on `http://127.0.0.1:5500`. |
+| `npm run dev` | Serve `/bundle.js` and `/image-carousel-runtime.js` on `http://127.0.0.1:5500`. |
 | `npm test` | Run tests once. |
 | `npm run test:watch` | Watch tests. |
-| `npm run build` | Generate the JavaScript bundle and stylesheet. |
-| `npm run build:css` | Generate only `dist/styles.css`. |
+| `npm run build` | Generate the JavaScript bundle and carousel runtime. |
 | `npm run tag` | Print the tag for the current commit. |
 | `npm run tag -- REF` | Print the tag for a specific Git revision. |
-| `npm run tag:css -- REF` | Print the stylesheet link for a Git revision. Omit `REF` to use the current commit. |
 
-Both tag commands require a revision on origin and check that its generated file
-exists. For the current commit, they also verify it against a clean build. An
-earlier commit uses the generated file checked in at the time of that release.
+The tag command checks that the revision is on origin and the required JavaScript
+files exist. For the current commit it also compares them with a clean build.
 
 ## Webflow custom CSS
 
-Use the Webflow Style panel for native styles. Maintain custom CSS in
-`src/styles/` and JavaScript modules in `src/modules/`. Register CSS sources in
-`src/styles/index.css`, which preserves the cascade from the original Global
-Code embeds. Import shared styles once, including the rule set used by both
-Resources lists. Run `npm run build:css` after changing CSS.
+Edit native styles in the Style panel. The CSS embeds inside **Global code**
+are the source of truth for site-wide custom CSS. Edit the relevant embed directly
+and preserve their order. Each embed uses the original filename, such as `nav-scroll.css`.
+Keep the two logo filter SVGs and any styles that bind to Webflow fields in place.
 
-Keep the commit-pinned stylesheet in **Global Code → Custom stylesheet**.
-For local development, run `npm run dev` and open published staging with
-`?env=local`, or select **Local** in the development panel. The local JS
-bundle loads `styles.css` from the same server and disables the pin once
-the local sheet is ready. If the request fails or takes over three seconds,
-the pin stays active. Reload after editing CSS. Select **Live** in the panel
-to review the pinned version again.
-
-After the CSS revision is on origin, run `npm run tag:css` and verify that the
-pinned URL serves the expected `dist/styles.css`. Use the generated link in one
-Global Code embed at the start of its CSS group. During the switch, retain the
-SVG markup for `wellridge-logo-navy` and `wellridge-logo-cream`, marking their
-root SVGs with `data-wellridge-logo-filter="navy"` and
-`data-wellridge-logo-filter="cream"`. Mark the example map iframe in the Style
-guide with `data-wellridge-style-guide-map`. Those attributes replace the
-original inline positioning and border styles. Remove the migrated `<style>`
-blocks and the replaced inline declarations after the pinned URL is verified.
-Check the unpublished draft with the new link, including both proof logo
-filters, the Designer-only rules and at least one page beyond Home. For the
-first cutover, retain the original embed sources for rollback. Later CSS
-rollbacks can use a previously verified stylesheet link.
+Local and Live select JavaScript only. Preview CSS edits in Webflow and publish
+through Webflow when ready. There is no CSS build, stylesheet pin or local CSS server.
 
 ## Release
 
